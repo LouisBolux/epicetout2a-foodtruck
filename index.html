@@ -294,7 +294,7 @@
 <!-- Canonical à mettre à jour avec l'URL définitive une fois le domaine configuré -->
 <link rel="canonical" href="https://epicetout2a.fr/">
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
-<link rel="preload" href="assets/images/hero.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/images/hero.webp" imagesrcset="assets/images/hero-800.webp 800w, assets/images/hero.webp 1280w, assets/images/hero-1920.webp 1920w" imagesizes="100vw" as="image" type="image/webp" fetchpriority="high">
 <link rel="preload" href="https://fonts.bunny.net/css?family=barlow-semi-condensed:500,600|source-sans-3:400,500,600|caveat:500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.bunny.net/css?family=barlow-semi-condensed:500,600|source-sans-3:400,500,600|caveat:500&display=swap" rel="stylesheet"></noscript>
 
@@ -305,10 +305,10 @@
 
 <!-- NAV -->
 <a class="skip-link" href="#main">Aller au contenu</a>
-<div class="status"><span class="q">Où est le camion aujourd'hui ?</span><span>Lieu et menu du jour sur <a href="https://www.instagram.com/epicetout2a/" target="_blank" rel="noopener noreferrer" data-umami-event="click_instagram_status">Instagram</a> et <a href="https://www.facebook.com/profile.php?id=61580472495480" target="_blank" rel="noopener noreferrer" data-umami-event="click_facebook_status">Facebook</a>, chaque matin</span></div>
+<aside class="status" aria-labelledby="status-q"><span class="q" id="status-q">Où est le camion aujourd'hui ?</span><span>Lieu et menu du jour sur <a href="https://www.instagram.com/epicetout2a/" target="_blank" rel="noopener noreferrer" data-umami-event="click_instagram_status">Instagram</a> et <a href="https://www.facebook.com/profile.php?id=61580472495480" target="_blank" rel="noopener noreferrer" data-umami-event="click_facebook_status">Facebook</a>, chaque matin</span></aside>
 <header class="site-header">
 <nav class="site-nav" aria-label="Navigation principale">
-  <a href="/" class="brand"><img src="assets/images/logo.webp" alt="" width="280" height="300"><span class="bn"><span class="n1">Épicétout2A</span><span class="n2">Chez Bretelles</span></span></a>
+  <a href="/" class="brand"><picture><source srcset="assets/images/logo.webp" type="image/webp"><img src="assets/images/logo.jpg" alt="" width="280" height="300"></picture><span class="bn"><span class="n1">Épicétout2A</span><span class="n2">Chez Bretelles</span></span></a>
   <a href="#quotidien">Le foodtruck</a>
   <a href="#retrouver">Nous trouver</a>
   <a href="#privatisation">Privatisation</a>
@@ -339,12 +339,12 @@
 ════════════════════════════════════════ -->
 <section class="hero-daily" id="hero" aria-labelledby="t-hero">
   <picture>
-    <source srcset="assets/images/hero.webp" type="image/webp">
+    <source srcset="assets/images/hero-800.webp 800w, assets/images/hero.webp 1280w, assets/images/hero-1920.webp 1920w" sizes="100vw" type="image/webp">
     <img class="photo" src="assets/images/hero.jpg" alt="Christophe au comptoir du foodtruck Épicétout2A, le soir, avec les ardoises du menu, des mange-debout et le chevalet Food Truck" width="1280" height="964" fetchpriority="high">
   </picture>
   <div class="tag">
     <span class="lbl on">Propriano · Olmeto · Sartène</span>
-    <div class="name"><img src="assets/images/logo.webp" alt="Logo Épicétout2A" width="280" height="300"><div><b>Épicétout2A</b><p class="hand">Chez Bretelles</p></div></div>
+    <div class="name"><picture><source srcset="assets/images/logo.webp" type="image/webp"><img src="assets/images/logo.jpg" alt="Logo Épicétout2A" width="280" height="300"></picture><div><b>Épicétout2A</b><p class="hand">Chez Bretelles</p></div></div>
     <h1 id="t-hero">Cuisine faite maison en foodtruck, <em>entre Propriano et Sartène</em></h1>
     <p class="sub">Foodtruck et traiteur, rustique et exotique, dans toute la Corse-du-Sud.</p>
     <div class="ctas"><a class="btn" href="#contact">Demander un devis</a><a class="btn ghost" href="#manger">Manger aujourd'hui</a></div>
@@ -398,7 +398,7 @@
       <p>Six jours sur sept en général, le truck s'installe à Propriano, à Sartène ou à Sainte-Lucie-de-Tallano. Au menu&nbsp;: des plats faits maison le matin même, entre tradition rustique corse et influences du monde — Asie, Méditerranée, épices d'ailleurs.</p>
       <p>Pas de cuisine industrielle. Juste ce qu'il y a de bon ce jour-là, cuisiné avec soin, servi avec le sourire.</p>
       <p>Pour savoir où on est et ce qu'on cuisine <strong>aujourd'hui</strong>, le plus simple, c'est <a href="https://www.instagram.com/epicetout2a/" target="_blank" rel="noopener noreferrer" data-umami-event="click_instagram" style="color:var(--rouge);font-weight:600;">Instagram</a> ou <a href="https://www.facebook.com/profile.php?id=61580472495480" target="_blank" rel="noopener noreferrer" data-umami-event="click_facebook" style="color:var(--rouge);font-weight:600;">Facebook</a> — on poste le menu et la localisation chaque matin.</p>
-      <p lang="en" style="font-size:16px;opacity:0.8;">Open today? Today's menu and location are on <a href="https://www.instagram.com/epicetout2a/" target="_blank" rel="noopener noreferrer" data-umami-event="click_instagram_en" style="color:var(--rouge);font-weight:600;">Instagram</a>.</p>
+      <p lang="en" style="font-size:16px;color:var(--soft);">Open today? Today's menu and location are on <a href="https://www.instagram.com/epicetout2a/" target="_blank" rel="noopener noreferrer" data-umami-event="click_instagram_en" style="color:var(--rouge);font-weight:600;">Instagram</a>.</p>
       <p>Une fête en vue&nbsp;? Dites-le-moi quand vous passez au truck&nbsp;: je viens chez vous.</p>
     </div>
     <div class="infos-pratiques">
@@ -482,11 +482,11 @@
           <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M44.5 20H24v8.5h11.7C34.2 33.5 29.6 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c2.9 0 5.6 1.1 7.6 2.8l6-6C34.3 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11 0 19.7-8 19.7-20 0-1.3-.1-2.7-.2-4z"/><path fill="#34A853" d="M6.3 14.7l7 5.1C15 16.2 19.1 13 24 13c2.9 0 5.6 1.1 7.6 2.8l6-6C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#FBBC05" d="M24 44c5.4 0 10.3-1.9 14-5.1l-6.5-5.3C29.7 35.5 27 36 24 36c-5.5 0-10.1-3.4-11.7-8.2l-7 5.4C8.3 39.6 15.6 44 24 44z"/><path fill="#EA4335" d="M44.5 20H24v8.5h11.7c-.9 2.7-2.7 5-5.2 6.4l6.5 5.3C41.1 36.5 44 30.8 44 24c0-1.3-.1-2.7-.5-4z"/></svg>
           Voir nos avis
         </a>
-        <a href="https://g.page/r/Ceumim51A5bBEAE/review" target="_blank" rel="noopener noreferrer" class="btn-google-avis btn-laisser-avis" data-umami-event="click_google_review">
+        <a href="https://g.page/r/Ceumim51A5bBEAE/review" target="_blank" rel="noopener noreferrer" class="btn-google-avis" data-umami-event="click_google_review">
           <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M44.5 20H24v8.5h11.7C34.2 33.5 29.6 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c2.9 0 5.6 1.1 7.6 2.8l6-6C34.3 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11 0 19.7-8 19.7-20 0-1.3-.1-2.7-.2-4z"/><path fill="#34A853" d="M6.3 14.7l7 5.1C15 16.2 19.1 13 24 13c2.9 0 5.6 1.1 7.6 2.8l6-6C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#FBBC05" d="M24 44c5.4 0 10.3-1.9 14-5.1l-6.5-5.3C29.7 35.5 27 36 24 36c-5.5 0-10.1-3.4-11.7-8.2l-7 5.4C8.3 39.6 15.6 44 24 44z"/><path fill="#EA4335" d="M44.5 20H24v8.5h11.7c-.9 2.7-2.7 5-5.2 6.4l6.5 5.3C41.1 36.5 44 30.8 44 24c0-1.3-.1-2.7-.5-4z"/></svg>
           <span><span aria-hidden="true">★</span> Laisser un avis</span>
         </a>
-        <a href="https://www.tripadvisor.fr/Restaurant_Review-g644100-d34430418-Reviews-Epicetout2A_Chez_Bretelles-Sartene_Corse_du_Sud_Corsica.html" target="_blank" rel="noopener noreferrer" class="btn-google-avis btn-laisser-avis" data-umami-event="click_tripadvisor_review">
+        <a href="https://www.tripadvisor.fr/Restaurant_Review-g644100-d34430418-Reviews-Epicetout2A_Chez_Bretelles-Sartene_Corse_du_Sud_Corsica.html" target="_blank" rel="noopener noreferrer" class="btn-google-avis" data-umami-event="click_tripadvisor_review">
           <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="6.5" cy="13.5" r="3.5" fill="#00AA6C"/><circle cx="17.5" cy="13.5" r="3.5" fill="#00AA6C"/><path d="M12 5C8.13 5 4.63 6.67 2.24 9.36L0 8l2.5 4.5A6.46 6.46 0 0 0 2 14.5C2 18.09 4.91 21 8.5 21c1.93 0 3.67-.83 4.88-2.16A6.46 6.46 0 0 0 17.5 21c3.59 0 6.5-2.91 6.5-6.5 0-.54-.07-1.06-.19-1.56L26 8l-2.24 1.36C21.37 6.67 17.87 5 14 5h-2zm-5.5 6a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm11 0a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z" fill="#34E0A1"/><circle cx="6.5" cy="13.5" r="1.5" fill="white"/><circle cx="17.5" cy="13.5" r="1.5" fill="white"/></svg>
           <span><span aria-hidden="true">★</span> Avis TripAdvisor</span>
         </a>
@@ -560,7 +560,7 @@
 
   <p>Remplissez le formulaire ci-dessous — je vous réponds sous 24 h pour construire votre menu ensemble.</p>
   <p>Une question&nbsp;? Appelez-moi au <a href="tel:+33681302157" data-umami-event="click_contact_appeler" style="color:var(--rouge);font-weight:600;white-space:nowrap;">06 81 30 21 57</a>. — Christophe<br><a href="https://wa.me/33681302157" target="_blank" rel="noopener" data-umami-event="click_contact_whatsapp" style="color:var(--rouge);font-weight:600;">WhatsApp</a></p>
-  <p lang="en" style="font-size:16px;opacity:0.8;">Groups, parties &amp; weddings: write to me in English on <a href="https://wa.me/33681302157" target="_blank" rel="noopener" data-umami-event="click_contact_whatsapp_en" style="color:var(--rouge);font-weight:600;">WhatsApp</a>.</p>
+  <p lang="en" style="font-size:16px;color:var(--soft);">Groups, parties &amp; weddings: write to me in English on <a href="https://wa.me/33681302157" target="_blank" rel="noopener" data-umami-event="click_contact_whatsapp_en" style="color:var(--rouge);font-weight:600;">WhatsApp</a>.</p>
   <div class="gform-wrapper" data-consent-frame="forms">
     <div class="consent-gate">
       <p>Formulaire hébergé par Google Forms, qui dépose ses propres cookies au chargement.</p>

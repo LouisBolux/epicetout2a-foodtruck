@@ -82,6 +82,7 @@ strong, b { font-weight: 600; }
   display: flex; align-items: center; gap: 22px;
 }
 .site-nav .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: var(--ink); text-decoration: none; }
+.brand picture, .tag .name picture { display: contents; }
 .brand img, .tag .name img { flex: none; height: auto; aspect-ratio: 1; object-fit: contain; background: #fff; padding: 1px; border: 1.5px solid var(--ink); border-radius: 50%; box-shadow: 0 2px 8px rgba(43,33,24,0.15); }
 .brand img { width: 56px; }
 .brand .bn { display: flex; flex-direction: column; line-height: 1; }
@@ -270,7 +271,7 @@ ol.steps p { color: var(--soft); font-size: 17px; }
 @media (max-width: 980px) { .offres-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .offres-list, .offres-head { grid-template-columns: minmax(0, 1fr); }
-  .stamp { width: 136px; height: 136px; }
+  .stamp { width: 140px; height: 140px; } /* 140 = viewBox : texte du tampon à 15 px */
   .hero-daily .ctas .btn { flex: 1 1 100%; }
 }
 
