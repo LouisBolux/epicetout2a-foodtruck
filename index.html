@@ -295,8 +295,8 @@
 <link rel="canonical" href="https://epicetout2a.fr/">
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link rel="preload" href="assets/images/hero.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="preload" href="https://fonts.bunny.net/css?family=playfair-display:400i,700,700i,900,900i|source-sans-3:300,400,600|caveat:500,700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.bunny.net/css?family=playfair-display:400i,700,700i,900,900i|source-sans-3:300,400,600|caveat:500,700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" href="https://fonts.bunny.net/css?family=barlow-semi-condensed:500,600|source-sans-3:400,500,600|caveat:500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.bunny.net/css?family=barlow-semi-condensed:500,600|source-sans-3:400,500,600|caveat:500&display=swap" rel="stylesheet"></noscript>
 
 <link rel="stylesheet" href="assets/css/style.css">
 <noscript><style>.consent-load-btn{display:none}</style></noscript>
@@ -305,13 +305,14 @@
 
 <!-- NAV -->
 <a class="skip-link" href="#main">Aller au contenu</a>
-<header>
+<div class="status"><span class="q">Où est le camion aujourd'hui ?</span><span>Lieu et menu du jour sur <a href="https://www.instagram.com/epicetout2a/" target="_blank" rel="noopener noreferrer" data-umami-event="click_instagram_status">Instagram</a> et <a href="https://www.facebook.com/profile.php?id=61580472495480" target="_blank" rel="noopener noreferrer" data-umami-event="click_facebook_status">Facebook</a>, chaque matin</span></div>
+<header class="site-header">
 <nav class="site-nav" aria-label="Navigation principale">
-  <span class="brand">Épicétout2A</span>
+  <a href="/" class="brand"><img src="assets/images/logo.webp" alt="" width="280" height="300"><span class="bn"><span class="n1">Épicétout2A</span><span class="n2">Chez Bretelles</span></span></a>
   <a href="#quotidien">Le foodtruck</a>
   <a href="#retrouver">Nous trouver</a>
   <a href="#privatisation">Privatisation</a>
-  <a href="#contact">Devis</a>
+  <a href="#contact" class="nav-cta">Devis</a>
   <button class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="navMobile" onclick="toggleNav(this)">
     <span></span><span></span><span></span>
   </button>
@@ -334,40 +335,70 @@
 <main id="main">
 
 <!-- ═══════════════════════════════════════
-     HERO
+     HERO : photo non assombrie, étiquette-titre, ardoise
 ════════════════════════════════════════ -->
-<div class="hero-daily" id="hero" style="background-image:linear-gradient(to bottom,rgba(123,36,28,0.75) 0%,rgba(123,36,28,0.55) 40%,rgba(26,18,8,0.9) 100%),image-set(url('assets/images/hero.webp') type('image/webp'),url('assets/images/hero.jpg') type('image/jpeg'));background-size:cover;background-position:center 40%;background-repeat:no-repeat;">
-  <div class="logo-wrap">
-    <picture>
-      <source srcset="assets/images/logo.webp" type="image/webp">
-      <img src="assets/images/logo.jpg" alt="Logo Épicétout2A" width="120" height="120" loading="eager" fetchpriority="high">
-    </picture>
+<section class="hero-daily" id="hero" aria-labelledby="t-hero">
+  <picture>
+    <source srcset="assets/images/hero.webp" type="image/webp">
+    <img class="photo" src="assets/images/hero.jpg" alt="Christophe au comptoir du foodtruck Épicétout2A, le soir, avec les ardoises du menu, des mange-debout et le chevalet Food Truck" width="1280" height="964" fetchpriority="high">
+  </picture>
+  <div class="tag">
+    <span class="lbl on">Propriano · Olmeto · Sartène</span>
+    <div class="name"><img src="assets/images/logo.webp" alt="Logo Épicétout2A" width="280" height="300"><div><b>Épicétout2A</b><p class="hand">Chez Bretelles</p></div></div>
+    <h1 id="t-hero">Cuisine faite maison en foodtruck, <em>entre Propriano et Sartène</em></h1>
+    <p class="sub">Foodtruck et traiteur, rustique et exotique, dans toute la Corse-du-Sud.</p>
+    <div class="ctas"><a class="btn" href="#contact">Demander un devis</a><a class="btn ghost" href="#manger">Manger aujourd'hui</a></div>
   </div>
-  <h1>Cuisine faite maison en foodtruck,<br><em>entre Propriano et Sartène</em></h1>
-  <p class="tagline">Foodtruck &amp; Traiteur · rustique &amp; exotique</p>
-  <p class="bretelles">Chez Bretelles</p>
-  <span class="geo">Propriano · Olmeto · Sartène · et toute la Corse-du-Sud</span>
-  <a href="#contact" class="hero-cta">Réserver mon foodtruck →</a>
-  <a href="#retrouver" class="hero-cta-secondary">Voir où on est →</a>
-  <div class="scroll-hint" aria-hidden="true">↓ découvrir</div>
-</div>
+  <aside class="slate" aria-label="À l'ardoise">
+    <p class="hand">À l'ardoise</p>
+    <img src="assets/images/plat-travers.webp" alt="Travers de porc laqués à la sauce barbecue maison" width="600" height="600" loading="lazy">
+    <p class="dish">Ribs de porc sauce barbecue</p>
+    <small>Selon les jours.</small>
+  </aside>
+</section>
 
 <!-- ═══════════════════════════════════════
-     LE QUOTIDIEN
+     DEUX PARCOURS : manger aujourd'hui / privatiser
 ════════════════════════════════════════ -->
-<div class="daily-section" id="quotidien">
+<section class="band" aria-labelledby="t-paths"><div class="wrap">
+  <h2 id="t-paths">Deux façons de nous trouver</h2>
+  <div class="paths">
+    <article class="path" id="manger">
+      <span class="lbl on">Au quotidien</span>
+      <div class="duo"><img class="path-pic" src="assets/images/plat-frites.webp" alt="Barquettes de frites maison, avec nems et tenders" width="600" height="600" loading="lazy"><img class="path-pic" src="assets/images/plat-lunchbox.webp" alt="Repas à emporter : curry, tenders sur riz, rouleaux de printemps et chips de crevette" width="528" height="680" loading="lazy"></div>
+      <h3>Manger aujourd'hui</h3>
+      <p>Le foodtruck s'installe aux alentours de Propriano. Au menu&nbsp;: des plats faits maison le matin même, entre tradition rustique corse et influences du monde.</p>
+      <p>Le lieu et le menu changent&nbsp;: on les poste chaque matin sur Instagram et sur Facebook.</p>
+      <div class="ctas"><a class="btn ghost" href="https://www.instagram.com/epicetout2a/" target="_blank" rel="noopener noreferrer" data-umami-event="click_instagram">Voir le profil @epicetout2a</a><a class="btn ghost" href="https://www.facebook.com/profile.php?id=61580472495480" target="_blank" rel="noopener noreferrer" data-umami-event="click_facebook">Voir la page Facebook</a></div>
+    </article>
+    <article class="path dark" id="privatisation">
+      <span class="lbl on">Pour vos événements</span>
+      <picture>
+        <source srcset="assets/images/foodtruck-photo.webp" type="image/webp">
+        <img class="path-pic" src="assets/images/foodtruck-photo.jpg" alt="Le foodtruck Épicétout2A, volet ouvert, garé devant le maquis" width="1200" height="1010" loading="lazy">
+      </picture>
+      <h3>Vous voulez le foodtruck rien que pour vous&nbsp;?</h3>
+      <p>Mariage, anniversaire, séminaire, fête de village… On privatise le foodtruck pour vos événements dans toute la Corse-du-Sud.</p>
+      <a class="btn" href="#contact">Obtenir mon devis</a>
+    </article>
+  </div>
+</div></section>
+
+<!-- ═══════════════════════════════════════
+     LE QUOTIDIEN (détail : prix, horaires)
+════════════════════════════════════════ -->
+<section class="daily-section" id="quotidien" aria-labelledby="t-quotidien">
   <div class="daily-inner">
     <div class="daily-text">
       <p class="sec-label">Au quotidien</p>
-      <h2>Cuisiner &amp; régaler<br>entre Propriano et Sartène</h2>
-      <div class="rule"></div>
+      <h2 id="t-quotidien">Cuisiner &amp; régaler entre Propriano et Sartène</h2>
       <p>Six jours sur sept en général, le truck s'installe à Propriano, à Sartène ou à Sainte-Lucie-de-Tallano. Au menu&nbsp;: des plats faits maison le matin même, entre tradition rustique corse et influences du monde — Asie, Méditerranée, épices d'ailleurs.</p>
       <p>Pas de cuisine industrielle. Juste ce qu'il y a de bon ce jour-là, cuisiné avec soin, servi avec le sourire.</p>
       <p>Pour savoir où on est et ce qu'on cuisine <strong>aujourd'hui</strong>, le plus simple, c'est <a href="https://www.instagram.com/epicetout2a/" target="_blank" rel="noopener noreferrer" data-umami-event="click_instagram" style="color:var(--rouge);font-weight:600;">Instagram</a> ou <a href="https://www.facebook.com/profile.php?id=61580472495480" target="_blank" rel="noopener noreferrer" data-umami-event="click_facebook" style="color:var(--rouge);font-weight:600;">Facebook</a> — on poste le menu et la localisation chaque matin.</p>
-      <p lang="en" style="font-size:0.9rem;opacity:0.8;">Open today? Today's menu and location are on <a href="https://www.instagram.com/epicetout2a/" target="_blank" rel="noopener noreferrer" data-umami-event="click_instagram_en" style="color:var(--rouge);font-weight:600;">Instagram</a>.</p>
+      <p lang="en" style="font-size:16px;opacity:0.8;">Open today? Today's menu and location are on <a href="https://www.instagram.com/epicetout2a/" target="_blank" rel="noopener noreferrer" data-umami-event="click_instagram_en" style="color:var(--rouge);font-weight:600;">Instagram</a>.</p>
       <p>Une fête en vue&nbsp;? Dites-le-moi quand vous passez au truck&nbsp;: je viens chez vous.</p>
-
-      <div class="infos-pratiques">
+    </div>
+    <div class="infos-pratiques">
         <p class="infos-titre">Les prix, pour situer</p>
         <ul class="infos-prix">
           <li><span>Entrées</span><strong>4 à 6&nbsp;€</strong></li>
@@ -380,41 +411,8 @@
         <p class="infos-note">On sort <strong>6 jours sur 7</strong> — le midi de <strong>11h30 à 14h30</strong>, le soir de <strong>18h30 à 21h</strong>. Mais on est un foodtruck&nbsp;: le jour de repos bouge, il arrive qu'on ferme deux jours, et l'emplacement change. C'est Instagram qui fait foi chaque matin.</p>
         <p class="infos-note">Un doute&nbsp;? <a href="tel:+33681302157" style="color:var(--rouge);font-weight:600;">Appelez-moi.</a> · <a href="https://maps.app.goo.gl/ruJF8FFxzT1jd8uR6" target="_blank" rel="noopener noreferrer" style="color:var(--rouge);font-weight:600;" data-umami-event="click_itineraire_quotidien">Itinéraire</a></p>
       </div>
-    </div>
-    <div>
-      <div style="border-radius:8px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.15);">
-        <picture>
-          <source srcset="assets/images/foodtruck-photo.webp" type="image/webp">
-          <img src="assets/images/foodtruck-photo.jpg" alt="Épicétout2A - Foodtruck en Corse-du-Sud" width="1200" height="1010" style="width:100%;height:auto;display:block;" loading="lazy">
-        </picture>
-      </div>
-      <div style="margin-top:1.5rem;">
-        <div class="insta-card">
-          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="40" height="40" style="margin-bottom:0.25rem;">
-            <radialGradient id="ig" cx="19%" cy="99%" r="108%">
-              <stop offset="0" stop-color="#fd5"/>
-              <stop offset=".1" stop-color="#fd5"/>
-              <stop offset=".5" stop-color="#f16"/>
-              <stop offset="1" stop-color="#a40082"/>
-            </radialGradient>
-            <path fill="url(#ig)" d="M34.017 41.99l-20 .019c-4.4.004-8.003-3.592-8.008-7.992l-.019-20c-.004-4.4 3.592-8.003 7.992-8.008l20-.019c4.4-.004 8.003 3.592 8.008 7.992l.019 20c.005 4.401-3.592 8.004-7.992 8.008z"/>
-            <path fill="#fff" d="M24 31c-3.859 0-7-3.14-7-7s3.141-7 7-7 7 3.14 7 7-3.141 7-7 7zm0-12c-2.757 0-5 2.243-5 5s2.243 5 5 5 5-2.243 5-5-2.243-5-5-5z"/>
-            <circle cx="31.5" cy="16.5" r="1.5" fill="#fff"/>
-            <path fill="#fff" d="M30 37H18c-3.859 0-7-3.14-7-7V18c0-3.86 3.141-7 7-7h12c3.859 0 7 3.14 7 7v12c0 3.86-3.141 7-7 7zM18 13c-2.757 0-5 2.243-5 5v12c0 2.757 2.243 5 5 5h12c2.757 0 5-2.243 5-5V18c0-2.757-2.243-5-5-5H18z"/>
-          </svg>
-          <h3>Menu &amp; localisation du jour</h3>
-          <p>On poste chaque matin où on est et ce qu'on cuisine, sur Instagram et sur Facebook.</p>
-          <a href="https://www.instagram.com/epicetout2a/" target="_blank" rel="noopener noreferrer" data-umami-event="click_instagram" class="insta-handle">
-            Voir le profil @epicetout2a
-          </a>
-          <a href="https://www.facebook.com/profile.php?id=61580472495480" target="_blank" rel="noopener noreferrer" data-umami-event="click_facebook" class="insta-handle">
-            Voir la page Facebook
-          </a>
-        </div>
-      </div>
-    </div>
   </div>
-</div>
+</section>
 
 <!-- ═══════════════════════════════════════
      QUI CUISINE
@@ -473,7 +471,7 @@
       <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;font-family:'Source Sans 3',sans-serif;flex-wrap:wrap;">
         <span style="color:#FBBC05;font-size:1.1rem;letter-spacing:0.05em;" aria-hidden="true">★★★★★</span>
         <strong style="font-size:1.15rem;color:var(--brun);">4,9</strong><span class="visually-hidden"> sur 5</span>
-        <span style="font-size:0.9rem;color:var(--brun);opacity:0.7;">· 66 avis Google, relevé au 06/12/2026</span>
+        <span style="font-size:16px;color:var(--brun);opacity:0.7;">· 66 avis Google, relevé au 06/12/2026</span>
       </div>
       <p class="form-note" style="text-align:left;margin-bottom:1rem;">Avis collectés et modérés par Google.</p>
       <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
@@ -495,107 +493,48 @@
 </div>
 
 <!-- ═══════════════════════════════════════
-     TRANSITION QUOTIDIEN → PRIVATISATION
-════════════════════════════════════════ -->
-<div class="transition-band" id="privatisation">
-  <h2>Vous voulez le foodtruck rien que pour vous&nbsp;?</h2>
-  <p>Mariage, anniversaire, séminaire, fête de village… On privatise le foodtruck pour vos événements dans toute la Corse-du-Sud.</p>
-  <a href="#contact">Obtenir mon devis →</a>
-</div>
-
-<!-- ═══════════════════════════════════════
      COMMENT ÇA MARCHE
 ════════════════════════════════════════ -->
-<div class="how" id="comment">
-  <p class="sec-label">Simple &amp; sans stress</p>
-  <h2>Comment privatiser notre foodtruck</h2>
-  <div class="rule"></div>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <h3>Vous nous contactez</h3>
-      <p>Remplissez le formulaire ci-dessous — 2 minutes. Je vous réponds sous 24 h pour en discuter.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <h3>On construit le menu ensemble</h3>
-      <p>Par téléphone ou en se rencontrant, on adapte les plats à vos envies, à vos convives et à votre budget.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <h3>On débarque le jour J</h3>
-      <p>Le foodtruck arrive, les guirlandes s'allument. Vous profitez — on s'occupe du reste.</p>
-    </div>
+<section class="band how" id="comment" aria-labelledby="t-how"><div class="wrap split">
+  <div class="pic"><img src="assets/images/plat-rouleaux.webp" alt="Plateau de rouleaux de printemps maison, préparés dehors" width="900" height="1150" loading="lazy"></div>
+  <div>
+    <p class="sec-label">Simple &amp; sans stress</p>
+    <h2 id="t-how">Comment privatiser notre foodtruck</h2>
+    <ol class="steps">
+      <li><div><h3>Vous nous contactez</h3><p>Remplissez le formulaire ci-dessous — 2 minutes. Je vous réponds sous 24 h pour en discuter.</p></div></li>
+      <li><div><h3>On construit le menu ensemble</h3><p>Par téléphone ou en se rencontrant, on adapte les plats à vos envies, à vos convives et à votre budget.</p></div></li>
+      <li><div><h3>On débarque le jour J</h3><p>Le foodtruck arrive, les guirlandes s'allument. Vous profitez — on s'occupe du reste.</p></div></li>
+    </ol>
+    <a href="#contact" class="cta-inline">On commence quand vous voulez</a>
   </div>
-  <div style="text-align:center;margin-top:3rem;">
-    <a href="#contact" class="cta-inline">On commence quand vous voulez →</a>
-  </div>
-</div>
+</div></section>
 
 <!-- ═══════════════════════════════════════
      OFFRES
 ════════════════════════════════════════ -->
-<div class="offres-bg">
-  <div class="offres-inner">
-    <p class="sec-label">Nos formules</p>
-    <h2>Formules privatisation foodtruck en Corse-du-Sud</h2>
-    <div class="rule"></div>
-    <p>Chaque événement est unique. Voici nos formules de base — tout est adaptable selon vos besoins.</p>
-    <div class="offres-list">
-      <div class="offre-item">
-        <div class="offre-header">
-          <div class="offre-header-left"><span class="offre-icon" aria-hidden="true">💍</span><div><h3 class="offre-title">Mariage &amp; Fiançailles</h3></div></div>
-          <span class="offre-toggle">+</span>
-        </div>
-        <div class="offre-body"><p>Cocktail dînatoire, brunch champêtre, repas assis sous les étoiles… On s'adapte à votre format, à vos convives et à l'ambiance dont vous rêvez. Le foodtruck s'intègre à votre décor, vos couleurs, votre histoire. Menu 100&nbsp;% fait maison, personnalisé avec vous lors d'un premier échange. Devis sur mesure, sans engagement. <a href="/mariage-corse-du-sud.html" class="offre-link" aria-label="En savoir plus sur le mariage">En savoir plus →</a></p></div>
-      </div>
-      <div class="offre-item">
-        <div class="offre-header">
-          <div class="offre-header-left"><span class="offre-icon" aria-hidden="true">🎉</span><div><h3 class="offre-title">Anniversaire &amp; Fête privée</h3></div></div>
-          <span class="offre-toggle">+</span>
-        </div>
-        <div class="offre-body"><p>Formule conviviale et détendue&nbsp;: buffet, plancha, cuisine du monde ou rustique corse selon vos envies. Idéal pour créer une ambiance différente et mémorable. Service le midi ou le soir. <a href="/anniversaire-fete-privee-corse.html" class="offre-link" aria-label="En savoir plus sur les anniversaires et fêtes privées">En savoir plus →</a></p></div>
-      </div>
-      <div class="offre-item">
-        <div class="offre-header">
-          <div class="offre-header-left"><span class="offre-icon" aria-hidden="true">🏢</span><div><h3 class="offre-title">Séminaire &amp; Team Building</h3></div></div>
-          <span class="offre-toggle">+</span>
-        </div>
-        <div class="offre-body"><p>Repas d'équipe, pause déjeuner de séminaire, team building ou soirée de clôture. Facturation pro, menu adapté à vos contraintes. On se déplace partout en Corse-du-Sud. <a href="/seminaire-evenement-entreprise-corse.html" class="offre-link" aria-label="En savoir plus sur les séminaires et team building">En savoir plus →</a></p></div>
-      </div>
-      <div class="offre-item">
-        <div class="offre-header">
-          <div class="offre-header-left"><span class="offre-icon" aria-hidden="true">🌿</span><div><h3 class="offre-title">Fête de village &amp; Événement local</h3></div></div>
-          <span class="offre-toggle">+</span>
-        </div>
-        <div class="offre-body"><p>On connaît les fêtes corses, on les aime. Menu adapté aux grandes tablées, service rapide, ambiance garantie. Associations&nbsp;: on construit le devis avec votre budget. <a href="/seminaire-evenement-entreprise-corse.html#formats" class="offre-link" aria-label="En savoir plus sur les fêtes de village">En savoir plus →</a></p></div>
-      </div>
-      <div class="offre-item">
-        <div class="offre-header">
-          <div class="offre-header-left"><span class="offre-icon" aria-hidden="true">👨‍👩‍👧‍👦</span><div><h3 class="offre-title">Repas de famille</h3></div></div>
-          <span class="offre-toggle">+</span>
-        </div>
-        <div class="offre-body"><p>Pour que le repas de famille sorte de l'ordinaire. Cuisine maison, plats généreux, service convivial. On s'adapte à tous les âges et à toutes les envies. Végétariens, allergies, enfants&nbsp;: tout se prévoit.</p></div>
-      </div>
-      <div class="offre-item">
-        <div class="offre-header">
-          <div class="offre-header-left"><span class="offre-icon" aria-hidden="true">🚐</span><div><h3 class="offre-title">Location du foodtruck</h3><div class="offre-sub">Avec ou sans cuisinier</div></div></div>
-          <span class="offre-toggle">+</span>
-        </div>
-        <div class="offre-body"><p>Vous avez un cuistot sous la main, un concept bien à vous, ou vous voulez juste le foodtruck pour son look&nbsp;? On le loue seul, sans cuisinier ni denrées, ou avec Christophe en cuisine. Idéal pour les tournages, les animations de marque, les événements créatifs ou les projets qui sortent des sentiers battus. Devis sur demande, tout s'étudie. <a href="/location-foodtruck-corse.html" class="offre-link" aria-label="En savoir plus sur la location du foodtruck">En savoir plus →</a></p></div>
-      </div>
-      <div class="offre-item offre-wildcard">
-        <div class="offre-header">
-          <div class="offre-header-left"><span class="offre-icon" aria-hidden="true">🤔</span><div><h3 class="offre-title">Une idée en plus&nbsp;?</h3></div></div>
-        </div>
-        <div class="offre-body"><p>On a listé ce qu'on fait… mais honnêtement, on n'a pas pensé à tout. Si vous avez une idée farfelue, originale, ou juste pas prévue dans la liste — demandez-nous un devis quand même. Le pire qu'on puisse dire, c'est non. Et ça nous est rarement arrivé.</p><p style="font-style:normal;font-size:1.3rem;margin-top:0.5rem;" aria-hidden="true">😄</p></div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:3rem;">
-      <a href="#contact" class="cta-offres">Parler de mon événement →</a>
-    </div>
+<section class="band offres-bg" id="formules" aria-labelledby="t-offres"><div class="wrap">
+  <div class="offres-head">
+    <div><p class="sec-label">Nos formules</p><h2 id="t-offres">Formules privatisation foodtruck en Corse-du-Sud</h2>
+    <p>Chaque événement est unique. Voici nos formules de base — tout est adaptable selon vos besoins.</p></div>
+    <svg class="stamp" viewBox="0 0 140 140" role="img" aria-label="Tampon : fait maison, Propriano, Corse-du-Sud">
+      <defs><path id="stamp-c" d="M70,70 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+      <circle cx="70" cy="70" r="66" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="70" cy="70" r="36" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <text font-family="Barlow Semi Condensed, sans-serif" font-weight="600" font-size="15" letter-spacing="2.4" fill="currentColor"><textPath href="#stamp-c">FAIT MAISON · PROPRIANO · CORSE-DU-SUD ·</textPath></text>
+      <text x="70" y="78" text-anchor="middle" font-family="Barlow Semi Condensed, sans-serif" font-weight="600" font-size="22" fill="currentColor">2A</text>
+    </svg>
   </div>
-</div>
+  <div class="offres-list">
+    <article class="offre-item"><span class="lbl on">Mariage</span><h3 class="offre-title">Mariage &amp; Fiançailles</h3><p>Cocktail dînatoire, brunch champêtre, repas assis sous les étoiles… On s'adapte à votre format, à vos convives et à l'ambiance dont vous rêvez. Le foodtruck s'intègre à votre décor, vos couleurs, votre histoire. Menu 100&nbsp;% fait maison, personnalisé avec vous lors d'un premier échange. Devis sur mesure, sans engagement.</p><a href="/mariage-corse-du-sud.html" class="offre-link" aria-label="En savoir plus sur le mariage">En savoir plus</a></article>
+    <article class="offre-item"><span class="lbl on">Fête</span><h3 class="offre-title">Anniversaire &amp; Fête privée</h3><p>Formule conviviale et détendue&nbsp;: buffet, plancha, cuisine du monde ou rustique corse selon vos envies. Idéal pour créer une ambiance différente et mémorable. Service le midi ou le soir.</p><a href="/anniversaire-fete-privee-corse.html" class="offre-link" aria-label="En savoir plus sur les anniversaires et fêtes privées">En savoir plus</a></article>
+    <article class="offre-item"><span class="lbl on">Entreprise</span><h3 class="offre-title">Séminaire &amp; Team Building</h3><p>Repas d'équipe, pause déjeuner de séminaire, team building ou soirée de clôture. Facturation pro, menu adapté à vos contraintes. On se déplace partout en Corse-du-Sud.</p><a href="/seminaire-evenement-entreprise-corse.html" class="offre-link" aria-label="En savoir plus sur les séminaires et team building">En savoir plus</a></article>
+    <article class="offre-item"><span class="lbl on">Local</span><h3 class="offre-title">Fête de village &amp; Événement local</h3><p>On connaît les fêtes corses, on les aime. Menu adapté aux grandes tablées, service rapide, ambiance garantie. Associations&nbsp;: on construit le devis avec votre budget.</p><a href="/seminaire-evenement-entreprise-corse.html#formats" class="offre-link" aria-label="En savoir plus sur les fêtes de village">En savoir plus</a></article>
+    <article class="offre-item"><span class="lbl on">Famille</span><h3 class="offre-title">Repas de famille</h3><p>Pour que le repas de famille sorte de l'ordinaire. Cuisine maison, plats généreux, service convivial. On s'adapte à tous les âges et à toutes les envies. Végétariens, allergies, enfants&nbsp;: tout se prévoit.</p></article>
+    <article class="offre-item"><span class="lbl on">Avec ou sans cuisinier</span><h3 class="offre-title">Location du foodtruck</h3><p>Vous avez un cuistot sous la main, un concept bien à vous, ou vous voulez juste le foodtruck pour son look&nbsp;? On le loue seul, sans cuisinier ni denrées, ou avec Christophe en cuisine. Idéal pour les tournages, les animations de marque, les événements créatifs ou les projets qui sortent des sentiers battus. Devis sur demande, tout s'étudie.</p><a href="/location-foodtruck-corse.html" class="offre-link" aria-label="En savoir plus sur la location du foodtruck">En savoir plus</a></article>
+    <article class="offre-item offre-wildcard"><h3 class="offre-title">Une idée en plus&nbsp;?</h3><p>On a listé ce qu'on fait… mais honnêtement, on n'a pas pensé à tout. Si vous avez une idée farfelue, originale, ou juste pas prévue dans la liste — demandez-nous un devis quand même. Le pire qu'on puisse dire, c'est non. Et ça nous est rarement arrivé.</p></article>
+  </div>
+  <div class="cta-wrap"><a href="#contact" class="cta-offres">Parler de mon événement</a></div>
+</div></section>
 
 <!-- ═══════════════════════════════════════
      ZONES D'INTERVENTION (maillage interne + SEO local)
@@ -618,7 +557,7 @@
 
   <p>Remplissez le formulaire ci-dessous — je vous réponds sous 24 h pour construire votre menu ensemble.</p>
   <p>Une question&nbsp;? Appelez-moi au <a href="tel:+33681302157" data-umami-event="click_contact_appeler" style="color:var(--rouge);font-weight:600;white-space:nowrap;">06 81 30 21 57</a>. — Christophe<br><a href="https://wa.me/33681302157" target="_blank" rel="noopener" data-umami-event="click_contact_whatsapp" style="color:var(--rouge);font-weight:600;">WhatsApp</a></p>
-  <p lang="en" style="font-size:0.9rem;opacity:0.8;">Groups, parties &amp; weddings: write to me in English on <a href="https://wa.me/33681302157" target="_blank" rel="noopener" data-umami-event="click_contact_whatsapp_en" style="color:var(--rouge);font-weight:600;">WhatsApp</a>.</p>
+  <p lang="en" style="font-size:16px;opacity:0.8;">Groups, parties &amp; weddings: write to me in English on <a href="https://wa.me/33681302157" target="_blank" rel="noopener" data-umami-event="click_contact_whatsapp_en" style="color:var(--rouge);font-weight:600;">WhatsApp</a>.</p>
   <div class="gform-wrapper" data-consent-frame="forms">
     <div class="consent-gate">
       <p>Formulaire hébergé par Google Forms, qui dépose ses propres cookies au chargement.</p>
@@ -639,7 +578,7 @@
       Chargement du formulaire…
     </iframe>
   </div>
-  <p style="margin-top:1rem;text-align:center;font-size:0.9rem;"><a href="https://docs.google.com/forms/d/e/1FAIpQLSf5eveps2gGEFy8Tv-64gZN31ZPmy3rHvhoXDEOoudxI9ECpg/viewform" target="_blank" rel="noopener" data-umami-event="click_form_fullscreen" style="color:var(--rouge);font-weight:600;">Ouvrir le formulaire en plein écran ↗</a></p>
+  <p style="margin-top:1rem;text-align:center;font-size:16px;"><a href="https://docs.google.com/forms/d/e/1FAIpQLSf5eveps2gGEFy8Tv-64gZN31ZPmy3rHvhoXDEOoudxI9ECpg/viewform" target="_blank" rel="noopener" data-umami-event="click_form_fullscreen" style="color:var(--rouge);font-weight:600;">Ouvrir le formulaire en plein écran ↗</a></p>
   <p class="form-note" style="margin-top:1.5rem;">Devis gratuit et sans engagement</p>
   <p class="form-rgpd">Les informations saisies sont utilisées uniquement pour répondre à votre demande de devis, stockées dans Google Forms. Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression.</p>
 </div>
