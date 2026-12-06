@@ -398,6 +398,11 @@ body { padding-bottom: 80px; }
 .breadcrumb { font-size: 0.85rem; opacity: 0.6; margin-bottom: 2rem; }
 .breadcrumb a { color: inherit; }
 
+/* Cartes formules / usages (pages séminaire et location) */
+.formats-grid, .usecases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+.format-card, .usecase { background: var(--ecru); color: var(--brun); border-left: 4px solid var(--rouge); border-radius: 0 8px 8px 0; padding: 1.25rem 1.5rem; }
+.format-card strong, .usecase strong { display: block; font-family: "Playfair Display", serif; font-size: 1.1rem; color: var(--rouge); margin-bottom: 0.4rem; }
+
 /* Tableau de facteurs de prix / infos (page tarifs) */
 .info-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
 .info-table th, .info-table td { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid rgba(93,62,42,0.15); vertical-align: top; }
