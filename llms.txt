@@ -1,16 +1,19 @@
 # Épicétout2A — Foodtruck & traiteur en Corse-du-Sud
 
-> Foodtruck type Airstream basé à Propriano (Corse-du-Sud, 2A), aussi appelé
-> « Chez Bretelles ». Deux activités : service quotidien aux alentours de
-> Propriano, et privatisation du foodtruck pour mariages, anniversaires,
-> séminaires et fêtes privées dans toute la Corse-du-Sud.
-> Cuisine 100 % faite maison. Devis gratuit sous 24h.
+> Foodtruck type Airstream de Corse-du-Sud (2A), aussi appelé « Chez Bretelles ».
+> Pas d'adresse fixe : au quotidien, il s'installe entre Propriano et Sartène.
+> Deux activités : service quotidien, et privatisation pour mariages,
+> anniversaires, séminaires et fêtes privées dans toute la Corse-du-Sud.
+> Cuisine 100 % faite maison par Christophe. Devis gratuit, réponse sous 24 h.
 
 ## Faits
 
-- **Base** : Propriano (20110), Corse-du-Sud, France
-- **Zone** : toute la Corse-du-Sud — Propriano, Olmeto, Sartène, Ajaccio,
-  Bonifacio, Porto-Vecchio. Au-delà, sur demande. Déplacement compris dans le devis.
+- **Emplacement du quotidien** : Propriano, Sartène ou Sainte-Lucie-de-Tallano,
+  selon les jours. Pas d'adresse fixe. L'emplacement du jour est publié chaque
+  matin sur Instagram.
+- **Zone des événements** : toute la Corse-du-Sud — Propriano, Olmeto, Sartène,
+  Sainte-Lucie-de-Tallano, Ajaccio, Bonifacio, Porto-Vecchio. Au-delà, sur
+  demande. Déplacement compris dans le devis.
 - **Prix du service quotidien** : entrées 4–6 €, plats 9–16 €, desserts 3–5 €.
   Le menu change chaque jour. Ces prix ne s'appliquent pas à la privatisation,
   qui se fait sur devis sur mesure.
@@ -27,7 +30,7 @@
 
 - [Accueil](https://epicetout2a.fr/) — le foodtruck, les formules, le devis, la FAQ.
 - [Prix](https://epicetout2a.fr/prix-foodtruck-privatisation-corse.html) — tarifs du quotidien et principe du devis.
-- [Où on se déplace](https://epicetout2a.fr/zones-intervention-corse-du-sud.html) — zones d'intervention en Corse-du-Sud.
+- [Où va le foodtruck en Corse-du-Sud](https://epicetout2a.fr/zones-intervention-corse-du-sud.html) — zones d'intervention en Corse-du-Sud.
 - [Mariage](https://epicetout2a.fr/mariage-corse-du-sud.html) — cocktail dînatoire, repas assis, brunch.
 - [Anniversaire & fête privée](https://epicetout2a.fr/anniversaire-fete-privee-corse.html) — buffet, plancha, midi ou soir.
 - [Séminaire & entreprise](https://epicetout2a.fr/seminaire-evenement-entreprise-corse.html) — repas d'équipe, facturation pro.
