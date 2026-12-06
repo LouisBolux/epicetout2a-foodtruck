@@ -1,7 +1,7 @@
 function toggleNav(btn) {
   btn.classList.toggle('open');
   btn.setAttribute('aria-expanded', btn.classList.contains('open'));
-  document.getElementById('navMobile').classList.toggle('open');
+  document.getElementById('navMobile')?.classList.toggle('open');
 }
 function closeNav() {
   const btn = document.querySelector('.nav-burger');
@@ -9,6 +9,17 @@ function closeNav() {
   btn?.setAttribute('aria-expanded', 'false');
   document.getElementById('navMobile')?.classList.remove('open');
 }
+// Échap ferme le menu et rend le focus au burger
+document.addEventListener('keydown', function(e) {
+  const btn = document.querySelector('.nav-burger.open');
+  if (e.key !== 'Escape' || !btn) return;
+  closeNav();
+  btn.focus();
+});
+// Liens vers un nouvel onglet : signalés aux lecteurs d'écran
+document.querySelectorAll('a[target="_blank"]').forEach(function(a) {
+  a.insertAdjacentHTML('beforeend', '<span class="visually-hidden"> (nouvel onglet)</span>');
+});
 function toggleFaq(btn) {
   const item = btn.parentElement;
   const wasOpen = item.classList.contains('open');
@@ -111,6 +122,8 @@ document.querySelectorAll('[data-consent-frame] [data-consent-load]').forEach(fu
     saveConsent(c);
     rgpdOpener = null; // garder le focus ici, pas de saut vers « Gérer mes cookies »
     hideRgpdBanner();
+    // Le bouton disparaît : le focus passe à l'iframe qui le remplace
+    wrapper.querySelector('iframe')?.focus();
   });
 });
 function manageCookies() {
