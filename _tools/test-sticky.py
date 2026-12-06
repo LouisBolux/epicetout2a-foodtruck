@@ -60,8 +60,23 @@ def main():
         page = ctx.new_page()
         for name in PAGES:
             page.goto(base + name, wait_until="load")
-            # Bandeau RGPD : refuse pour ne pas charger de services tiers.
-            page.evaluate("document.querySelectorAll('.rgpd-banner, #rgpd-banner').forEach(e => e.remove())")
+            if name == PAGES[0]:
+                # Bandeau et barre ensemble : défiler jusqu'à ce que la barre soit visible,
+                # le bandeau doit alors être entièrement au-dessus d'elle.
+                y = 0
+                while page.evaluate("document.querySelector('.sticky-cta').classList.contains('hidden-cta')") and y < 20000:
+                    y += 200
+                    page.evaluate(f"window.scrollTo(0, {y})")
+                    page.wait_for_timeout(250)
+                page.wait_for_timeout(500)  # transition « bottom » du bandeau (0,35 s)
+                gap = page.evaluate("""() => document.querySelector('.sticky-cta').getBoundingClientRect().top
+                  - document.querySelector('.rgpd-banner').getBoundingClientRect().bottom""")
+                if gap < 0:
+                    failures.append(f"{name} : le bandeau cookies chevauche la barre de {-gap:.0f} px")
+                print(f"{name} : bandeau au-dessus de la barre (écart {gap:.0f} px)")
+                page.evaluate("window.scrollTo(0, 0)")
+            # Le bandeau est retiré du DOM (pas refusé) : il masquerait la barre pendant les mesures.
+            page.evaluate("document.querySelector('.rgpd-banner')?.remove()")
             height = page.evaluate("document.documentElement.scrollHeight")
             seen = {True: 0, False: 0}
             y = 0
