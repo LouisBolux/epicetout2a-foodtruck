@@ -7,9 +7,11 @@
   /* Safran / Or épicé — CTA, accents chauds */
   --safran:       #D4862A;
   --or:           #E8A94A;
+  /* Safran assombri pour le texte et les icônes sur fond clair (5,1:1 sur --creme) */
+  --safran-fonce: #8C581C;
 
-  /* Terracotta — section offres, rupture chaude */
-  --terracotta:   #C0622A;
+  /* Terracotta — section offres, rupture chaude. Assombri pour porter du texte --creme (5,1:1) */
+  --terracotta:   #9C4F22;
 
   /* Vert maquis — éléments de confiance, tags */
   --maquis:       #2E4A2E;
@@ -21,6 +23,8 @@
   /* Neutres */
   --brun:         #3D2B1F;
   --noir:         #1A1208;
+  /* Bordure d'élément d'interface : brun 55 %, 3:1 sur --creme */
+  --trait:        #8F8277;
 
   /* Alias */
   --bordeaux:     #5C1610;
@@ -204,7 +208,7 @@ nav a:hover { color: var(--creme); }
   font-weight: 900; color: var(--creme); margin-bottom: 0.5rem;
 }
 .transition-band p {
-  font-size: 0.95rem; color: rgba(249,243,232,0.75); max-width: 560px; margin: 0 auto 1.5rem;
+  font-size: 0.95rem; color: var(--creme); max-width: 560px; margin: 0 auto 1.5rem;
 }
 .transition-band a {
   display: inline-block; background: var(--creme); color: var(--terracotta);
@@ -220,7 +224,7 @@ nav a:hover { color: var(--creme); }
 
 /* Comment ça marche */
 .how { max-width: 860px; margin: 0 auto; padding: 5rem 2rem; }
-.how .sec-label { font-size: 0.72rem; letter-spacing: 0.45em; text-transform: uppercase; color: var(--safran); margin-bottom: 0.4rem; font-weight: 600; }
+.how .sec-label { font-size: 0.72rem; letter-spacing: 0.45em; text-transform: uppercase; color: var(--safran-fonce); margin-bottom: 0.4rem; font-weight: 600; }
 .how h2 { font-family: "Playfair Display", serif; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 900; color: var(--bordeaux); margin-bottom: 0.5rem; }
 .how .rule { height: 3px; width: 48px; background: var(--rouge); margin: 0 0 2rem; border-radius: 2px; }
 .steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; margin-top: 2rem; }
@@ -233,18 +237,18 @@ nav a:hover { color: var(--creme); }
 /* Offres */
 .offres-bg { background: var(--terracotta); padding: 5rem 0; }
 .offres-inner { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
-.offres-inner .sec-label { color: var(--or); font-size: 0.72rem; letter-spacing: 0.45em; text-transform: uppercase; margin-bottom: 0.4rem; font-weight: 600; }
+.offres-inner .sec-label { color: var(--creme); font-size: 0.72rem; letter-spacing: 0.45em; text-transform: uppercase; margin-bottom: 0.4rem; font-weight: 600; }
 .offres-inner h2 { font-family: "Playfair Display", serif; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 900; color: var(--creme); margin-bottom: 0.5rem; }
 .offres-inner .rule { height: 3px; width: 48px; background: var(--or); margin: 0 0 2rem; border-radius: 2px; }
-.offres-inner > p { color: rgba(244,237,227,0.82); margin-bottom: 2.5rem; }
+.offres-inner > p { color: var(--creme); margin-bottom: 2.5rem; }
 /* Offres en cards grille */
 .offres-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .offre-item {
-  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(0,0,0,0.08); border: 1px solid rgba(255,255,255,0.18);
   border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;
   transition: background 0.2s, transform 0.2s;
 }
-.offre-item:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
+.offre-item:hover { background: rgba(0,0,0,0.14); transform: translateY(-2px); }
 .offre-header {
   display: flex; flex-direction: column; align-items: flex-start;
   padding: 1.5rem 1.5rem 0.75rem; gap: 0.5rem; cursor: default;
@@ -254,15 +258,18 @@ nav a:hover { color: var(--creme); }
 .offre-title { font-family: "Playfair Display", serif; font-size: 1rem; font-weight: 700; color: var(--creme); line-height: 1.2; }
 .offre-toggle { display: none; }
 .offre-body { max-height: none !important; overflow: visible; padding: 0 1.5rem 1.5rem; flex: 1; }
-.offre-body p { font-size: 0.95rem; color: rgba(244,237,227,0.92); line-height: 1.75; }
+.offre-body p { font-size: 0.95rem; color: var(--creme); line-height: 1.75; }
+.offre-sub { font-size: 0.72rem; margin-top: 2px; font-style: italic; color: var(--creme); }
+.offre-link { color: var(--creme); font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.offre-link:hover { text-decoration-thickness: 2px; }
 .offre-wildcard {
   border-style: dashed !important;
   border-color: rgba(255,255,255,0.3) !important;
-  background: rgba(255,255,255,0.05) !important;
+  background: transparent !important;
 }
-.offre-wildcard:hover { background: rgba(255,255,255,0.1) !important; }
-.offre-wildcard .offre-title { color: rgba(249,243,232,0.7); font-style: italic; }
-.offre-wildcard .offre-body p { color: rgba(244,237,227,0.78); font-style: italic; }
+.offre-wildcard:hover { background: rgba(0,0,0,0.08) !important; }
+.offre-wildcard .offre-title { font-style: italic; }
+.offre-wildcard .offre-body p { font-style: italic; }
 @media(max-width:700px){
   .offres-list { grid-template-columns: 1fr; }
   .offre-item:hover { transform: none; }
@@ -270,7 +277,7 @@ nav a:hover { color: var(--creme); }
 
 /* Formulaire */
 .form-section { max-width: 720px; margin: 0 auto; padding: 5rem 2rem; }
-.gform-wrapper { width: 100%; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(61,43,31,0.10); border: 1.5px solid var(--ecru); margin-top: 0.5rem; scroll-margin-top: 70px; }
+.gform-wrapper { width: 100%; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(61,43,31,0.10); border: 1.5px solid var(--trait); margin-top: 0.5rem; scroll-margin-top: 70px; }
 .gform-wrapper iframe { display: block; min-height: 1300px; }
 /* Mobile : iframe plus haute que le formulaire pour éviter le scroll imbriqué.
    Mesuré : ~2300 px pour une iframe de 308 px (écran 375), ~2500 px à 253 px (écran 320),
@@ -290,12 +297,12 @@ nav a:hover { color: var(--creme); }
 [data-consent-frame] .consent-gate.hidden { display: none; }
 .retrouver-map[data-consent-frame] { background: white; display: flex; align-items: center; justify-content: center; min-height: 260px; }
 .retrouver-map[data-consent-frame] .consent-gate { padding: 1.5rem; }
-.form-section .sec-label { font-size: 0.72rem; letter-spacing: 0.45em; text-transform: uppercase; color: var(--safran); margin-bottom: 0.4rem; font-weight: 600; }
+.form-section .sec-label { font-size: 0.72rem; letter-spacing: 0.45em; text-transform: uppercase; color: var(--safran-fonce); margin-bottom: 0.4rem; font-weight: 600; }
 .form-section h2 { font-family: "Playfair Display", serif; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 900; color: var(--bordeaux); margin-bottom: 0.5rem; }
 .form-section .rule { height: 3px; width: 48px; background: var(--rouge); margin: 0 0 2rem; border-radius: 2px; }
 .form-section > p { margin-bottom: 2rem; color: var(--brun); }
-.form-note { font-size: 0.85rem; color: var(--brun); opacity: 0.45; text-align: center; line-height: 1.6; }
-.form-rgpd { font-size: 0.82rem; color: var(--brun); opacity: 0.5; line-height: 1.6; margin-top: -0.25rem; }
+.form-note { font-size: 0.85rem; color: var(--brun); opacity: 0.8; text-align: center; line-height: 1.6; }
+.form-rgpd { font-size: 0.82rem; color: var(--brun); opacity: 0.8; line-height: 1.6; margin-top: -0.25rem; }
 .cta-inline { display: inline-block; background: var(--rouge); color: var(--creme); padding: 0.9rem 2.2rem; border-radius: 4px; font-weight: 700; font-size: 1rem; text-decoration: none; letter-spacing: 0.03em; transition: background 0.2s, transform 0.15s; }
 .cta-inline:hover { background: var(--rouge-profond); transform: translateY(-1px); }
 .cta-offres { display: inline-block; background: var(--creme); color: var(--terracotta); padding: 0.9rem 2.2rem; border-radius: 4px; font-weight: 700; font-size: 1rem; text-decoration: none; letter-spacing: 0.03em; transition: background 0.2s, transform 0.15s; }
@@ -325,7 +332,7 @@ nav a:hover { color: var(--creme); }
 
 /* FAQ */
 .faq-section { max-width: 720px; margin: 0 auto; padding: 5rem 2rem; }
-.faq-section .sec-label { font-size: 0.72rem; letter-spacing: 0.45em; text-transform: uppercase; color: var(--safran); margin-bottom: 0.4rem; font-weight: 600; }
+.faq-section .sec-label { font-size: 0.72rem; letter-spacing: 0.45em; text-transform: uppercase; color: var(--safran-fonce); margin-bottom: 0.4rem; font-weight: 600; }
 .faq-section h2 { font-family: "Playfair Display", serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 900; color: var(--bordeaux); margin-bottom: 0.5rem; }
 .faq-section .rule { height: 3px; width: 48px; background: var(--rouge); margin: 0 0 2rem; border-radius: 2px; }
 .faq-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--ecru); border-radius: 4px; overflow: hidden; }
@@ -333,7 +340,7 @@ nav a:hover { color: var(--creme); }
 .faq-item:last-child { border-bottom: none; }
 .faq-q { width: 100%; text-align: left; background: white; border: none; cursor: pointer; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-family: "Source Sans 3", sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--brun); transition: background 0.2s; }
 .faq-q:hover { background: var(--creme); }
-.faq-q .faq-icon { color: var(--safran); font-size: 1.1rem; transition: transform 0.3s; flex-shrink: 0; }
+.faq-q .faq-icon { color: var(--safran-fonce); font-size: 1.1rem; transition: transform 0.3s; flex-shrink: 0; }
 .faq-item.open .faq-q { background: var(--creme); }
 .faq-item.open .faq-icon { transform: rotate(45deg); }
 .faq-a { max-height: 0 !important; overflow: hidden; transition: max-height 0.4s ease; background: var(--creme); padding: 0; }
@@ -341,17 +348,15 @@ nav a:hover { color: var(--creme); }
 .faq-a p { padding: 0 1.5rem 1.25rem; margin-top: 0.75rem; font-size: 1rem; color: var(--brun); line-height: 1.8; opacity: 0.85; }
 
 /* Footer */
-footer { background: var(--noir); color: rgba(249,243,232,0.3); text-align: center; padding: 3rem 2rem; font-size: 0.8rem; letter-spacing: 0.1em; }
+footer { background: var(--noir); color: rgba(249,243,232,0.7); text-align: center; padding: 3rem 2rem; font-size: 0.8rem; letter-spacing: 0.1em; }
 footer strong { display: block; color: rgba(249,243,232,0.65); font-family: "Playfair Display", serif; font-size: 1rem; margin-bottom: 0.5rem; }
-footer a { color: rgba(249,243,232,0.4); text-decoration: none; }
-footer a:hover { color: rgba(249,243,232,0.7); }
+footer a { color: rgba(249,243,232,0.85); text-decoration: none; }
+footer a:hover { color: var(--creme); }
 /* « Gérer mes cookies » : bouton présenté comme les liens du pied de page */
-footer .link-like { background: none; border: 0; padding: 0; font: inherit; color: rgba(249,243,232,0.5); cursor: pointer; }
-footer .link-like:hover { color: rgba(249,243,232,0.7); }
-.footer-entity { margin-top: 1.5rem; font-size: 0.7rem; opacity: 0.25; max-width: 640px; margin-left: auto; margin-right: auto; line-height: 1.6; }
-.footer-subpages { margin-top: 1rem; font-size: 0.75rem; opacity: 0.35; }
-.footer-subpages a { color: rgba(249,243,232,0.5); text-decoration: none; }
-.footer-subpages a:hover { opacity: 1; }
+footer .link-like { background: none; border: 0; padding: 0; font: inherit; color: rgba(249,243,232,0.85); cursor: pointer; }
+footer .link-like:hover { color: var(--creme); }
+.footer-entity { margin-top: 1.5rem; font-size: 0.7rem; max-width: 640px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+.footer-subpages { margin-top: 1rem; font-size: 0.75rem; }
 .footer-capi { margin-top: 1.5rem; }
 .footer-capi img { background: #fff; padding: 0.35rem 0.6rem; border-radius: 4px; }
 
@@ -414,7 +419,8 @@ body:has(.rgpd-banner:not(.hidden)) { padding-bottom: 230px; } /* bas de page at
 .faq-simple { margin: 1rem 0; }
 .faq-simple dt { font-weight: 600; margin-top: 1.2rem; color: var(--rouge); }
 .faq-simple dd { margin-left: 0; margin-top: 0.3rem; }
-.breadcrumb { font-size: 0.85rem; opacity: 0.6; margin-bottom: 2rem; }
+.breadcrumb { font-size: 0.85rem; opacity: 0.8; margin-bottom: 2rem; }
+.page-date { margin-top: 2.5rem; font-size: 0.85rem; opacity: 0.8; }
 .breadcrumb a { color: inherit; }
 
 /* Cartes formules / usages (pages séminaire et location) */
