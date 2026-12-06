@@ -23,7 +23,7 @@ PAGES = [
     "mariage-corse-du-sud.html",
     "seminaire-evenement-entreprise-corse.html",
     "anniversaire-fete-privee-corse.html",
-    "location-airstream-corse.html",
+    "location-foodtruck-corse.html",
     "prix-foodtruck-privatisation-corse.html",
     "zones-intervention-corse-du-sud.html",
 ]
