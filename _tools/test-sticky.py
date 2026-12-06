@@ -73,7 +73,7 @@ def main():
                 seen[hidden] += 1
                 if hidden != expected:
                     failures.append(f"{name} @ {y}px : barre {'masquée' if hidden else 'visible'}, attendu {'masquée' if expected else 'visible'}")
-                y += 400
+                y += 100  # 400 px sautait la fenêtre « barre visible » (~150 px) de la page prix
             if not seen[True] or not seen[False]:
                 failures.append(f"{name} : la barre n'a jamais changé d'état ({seen})")
             print(f"{name} : {seen[False]} positions barre visible, {seen[True]} masquée")
