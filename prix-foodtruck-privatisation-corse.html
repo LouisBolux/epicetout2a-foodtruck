@@ -49,16 +49,18 @@
 </head>
 <body>
 
-<nav>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header>
+<nav class="site-nav" aria-label="Navigation principale">
   <a href="/" class="brand">Épicétout2A</a>
   <a href="/#quotidien">Le foodtruck</a>
   <a href="/#privatisation">Privatisation</a>
   <a href="#devis">Devis</a>
-  <button class="nav-burger" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">
+  <button class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="navMobile" onclick="toggleNav(this)">
     <span></span><span></span><span></span>
   </button>
 </nav>
-<div class="nav-mobile-menu" id="navMobile">
+<nav class="nav-mobile-menu" id="navMobile" aria-label="Menu">
   <span class="grp">Le foodtruck</span>
   <a href="/#quotidien" onclick="closeNav()">Au quotidien</a>
   <a href="/#retrouver" onclick="closeNav()">Nous trouver</a>
@@ -70,7 +72,10 @@
   <a href="/seminaire-evenement-entreprise-corse.html">Séminaire &amp; entreprise</a>
   <a href="/location-airstream-corse.html">Location du foodtruck</a>
   <a href="#devis" class="cta-drawer" onclick="closeNav()">Devis gratuit</a>
-</div>
+</nav>
+</header>
+
+<main id="main">
 
 <div class="sub-hero">
   <h1>Prix du foodtruck<br>en Corse-du-Sud</h1>
@@ -79,7 +84,7 @@
 </div>
 
 <div class="content-page">
-  <p class="breadcrumb"><a href="/">Épicétout2A</a> › Prix</p>
+  <nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="/">Épicétout2A</a></li> <li><span aria-hidden="true">›</span> <span aria-current="page">Prix</span></li></ol></nav>
 
   <h2>Au quotidien, entre Propriano et Sartène</h2>
   <table class="info-table">
@@ -154,6 +159,8 @@
     <a href="/location-airstream-corse.html">Location du foodtruck →</a>
   </div>
 </div>
+
+</main>
 
 <footer>
   <strong>Épicétout2A · Chez Bretelles</strong>
