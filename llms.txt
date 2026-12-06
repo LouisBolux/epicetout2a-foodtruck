@@ -1,6 +1,6 @@
 # Épicétout2A — Foodtruck & traiteur en Corse-du-Sud
 
-> Foodtruck type Airstream de Corse-du-Sud (2A), aussi appelé « Chez Bretelles ».
+> Foodtruck de Corse-du-Sud (2A), aussi appelé « Chez Bretelles ».
 > Pas d'adresse fixe : au quotidien, il s'installe entre Propriano et Sartène.
 > Deux activités : service quotidien, et privatisation pour mariages,
 > anniversaires, séminaires et fêtes privées dans toute la Corse-du-Sud.
@@ -34,4 +34,4 @@
 - [Mariage](https://epicetout2a.fr/mariage-corse-du-sud.html) — cocktail dînatoire, repas assis, brunch.
 - [Anniversaire & fête privée](https://epicetout2a.fr/anniversaire-fete-privee-corse.html) — buffet, plancha, midi ou soir.
 - [Séminaire & entreprise](https://epicetout2a.fr/seminaire-evenement-entreprise-corse.html) — repas d'équipe, facturation pro.
-- [Location du foodtruck type Airstream](https://epicetout2a.fr/location-airstream-corse.html) — le truck seul, sans cuisinier ni nourriture.
+- [Location du foodtruck](https://epicetout2a.fr/location-airstream-corse.html) — le truck seul, sans cuisinier ni nourriture.
