@@ -65,37 +65,25 @@ function manageCookies(el) {
   }
 })();
 
-// Sticky CTA : se masque quand un CTA en-page est visible
+// Sticky CTA : se masque tant qu'un CTA en-page (ou le formulaire) est visible
 (function() {
   const stickyCta = document.querySelector('.sticky-cta');
-  if (!stickyCta) return;
+  if (!stickyCta || !('IntersectionObserver' in window)) return;
 
-  // CTAs en-page qui "remplacent" le flottant
-  // transition-band link, cta-inline (après "comment ça marche"), cta-offres, et la section contact elle-même
-  const anchors = document.querySelectorAll('.transition-band a, .cta-inline, .cta-offres, #contact');
+  // Heros (accueil, landings), bandes et boutons en-page, sections formulaire.
+  // Pas les boutons des portes de consentement : la barre (Itinéraire) reste utile près de la carte.
+  const targets = document.querySelectorAll('.hero-daily, .sub-hero, .transition-band a, .cta-inline:not(.consent-load-btn), .cta-offres, .cta-box, #contact, #devis');
+  const visible = new Set();
 
-  let visibleCount = 0;
-
+  // threshold 0 : une cible plus haute que l'écran (formulaire) compte dès qu'elle entre.
+  // rootMargin bas = hauteur de la barre : une cible cachée sous la barre ne compte pas.
   const observer = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        visibleCount++;
-      } else {
-        visibleCount = Math.max(0, visibleCount - 1);
-      }
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
     });
-    if (visibleCount > 0) {
-      stickyCta.classList.add('hidden-cta');
-    } else {
-      stickyCta.classList.remove('hidden-cta');
-    }
-  }, {
-    threshold: 0.3   // au moins 30% du CTA visible pour déclencher
-  });
+    stickyCta.classList.toggle('hidden-cta', visible.size > 0);
+  }, { rootMargin: '0px 0px -80px 0px' });
 
-  anchors.forEach(function(el) { observer.observe(el); });
-
-  // Masquer aussi dans le hero (pas besoin de devis avant même d'avoir lu)
-  const hero = document.querySelector('.hero-daily');
-  if (hero) observer.observe(hero);
+  targets.forEach(function(el) { observer.observe(el); });
 })();
