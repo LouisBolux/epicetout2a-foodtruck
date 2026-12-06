@@ -163,7 +163,7 @@ function manageCookies(btn) {
 
   // Heros (accueil, landings), bandes et boutons en-page, sections formulaire.
   // Pas les boutons des portes de consentement : la barre (Itinéraire) reste utile près de la carte.
-  const targets = document.querySelectorAll('.hero-daily, .sub-hero, .transition-band a, .cta-inline:not(.consent-load-btn), .cta-offres, .cta-box, #contact, #devis');
+  const targets = document.querySelectorAll('.hero-daily, .sub-hero, .path.dark .btn, .cta-inline:not(.consent-load-btn), .cta-offres, .cta-box, #contact, #devis');
   const visible = new Set();
 
   // threshold 0 : une cible plus haute que l'écran (formulaire) compte dès qu'elle entre.
