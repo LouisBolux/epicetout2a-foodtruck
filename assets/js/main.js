@@ -76,7 +76,7 @@ function loadConsentedFrames(c) {
 // un seul texte pour toutes les pages, placé juste après le lien d'évitement (atteint au 2e Tab).
 let rgpdBanner = null;
 let rgpdOpener = null;
-function showRgpdBanner(fromButton) {
+function showRgpdBanner(opener) {
   if (!rgpdBanner) {
     rgpdBanner = document.createElement('div');
     rgpdBanner.className = 'rgpd-banner';
@@ -94,8 +94,8 @@ function showRgpdBanner(fromButton) {
   }
   rgpdBanner.classList.remove('hidden');
   syncRgpdLayout();
-  if (fromButton) {
-    rgpdOpener = document.activeElement;
+  if (opener) {
+    rgpdOpener = opener;
     rgpdBanner.querySelector('button').focus();
   }
 }
@@ -144,8 +144,9 @@ document.querySelectorAll('[data-consent-frame] [data-consent-load]').forEach(fu
     wrapper.querySelector('iframe')?.focus();
   });
 });
-function manageCookies() {
-  showRgpdBanner(true);
+// Le bouton est passé en argument : Safari et Firefox macOS ne donnent pas le focus à un bouton cliqué.
+function manageCookies(btn) {
+  showRgpdBanner(btn || document.activeElement);
 }
 (function() {
   const c = readConsent();
