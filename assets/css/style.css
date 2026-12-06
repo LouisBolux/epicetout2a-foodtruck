@@ -10,7 +10,8 @@
   /* Safran assombri pour le texte et les icônes sur fond clair (5,1:1 sur --creme) */
   --safran-fonce: #8C581C;
 
-  /* Terracotta — section offres, rupture chaude. Assombri pour porter du texte --creme (5,1:1) */
+  /* Terracotta — section offres, rupture chaude. Assombri pour porter du texte --creme (5,1:1).
+     Ne pas éclaircir : en texte sur --ecru (survol des boutons crème) il est à 4,53:1, seuil 4,5. */
   --terracotta:   #9C4F22;
 
   /* Vert maquis — éléments de confiance, tags */
@@ -420,8 +421,8 @@ body:has(.rgpd-banner:not(.hidden)) { padding-bottom: 230px; } /* bas de page at
 .faq-simple dt { font-weight: 600; margin-top: 1.2rem; color: var(--rouge); }
 .faq-simple dd { margin-left: 0; margin-top: 0.3rem; }
 .breadcrumb { font-size: 0.85rem; opacity: 0.8; margin-bottom: 2rem; }
-.page-date { margin-top: 2.5rem; font-size: 0.85rem; opacity: 0.8; }
 .breadcrumb a { color: inherit; }
+.page-date { margin-top: 2.5rem; font-size: 0.85rem; opacity: 0.8; }
 
 /* Cartes formules / usages (pages séminaire et location) */
 .formats-grid, .usecases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
