@@ -270,7 +270,7 @@ nav a:hover { color: var(--creme); }
 
 /* Formulaire */
 .form-section { max-width: 720px; margin: 0 auto; padding: 5rem 2rem; }
-.gform-wrapper { width: 100%; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(61,43,31,0.10); border: 1.5px solid var(--ecru); margin-top: 0.5rem; }
+.gform-wrapper { width: 100%; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(61,43,31,0.10); border: 1.5px solid var(--ecru); margin-top: 0.5rem; scroll-margin-top: 70px; }
 .gform-wrapper iframe { display: block; min-height: 1300px; }
 /* Mobile : iframe plus haute que le formulaire pour éviter le scroll imbriqué.
    Mesuré : ~2300 px pour une iframe de 308 px (écran 375), ~2500 px à 253 px (écran 320),
@@ -279,6 +279,8 @@ nav a:hover { color: var(--creme); }
 @media(max-width:700px){ .gform-wrapper iframe { min-height: 0; height: 2150px; } }
 @media(max-width:500px){ .gform-wrapper iframe { height: 2450px; } }
 @media(max-width:360px){ .gform-wrapper iframe { height: 2700px; } }
+/* Après envoi : la page de confirmation Google est courte. */
+.gform-wrapper.gform-sent iframe { min-height: 0; height: 600px; }
 
 /* Consent gate — cookies tiers chargés uniquement après action explicite */
 .consent-gate { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; padding: 3rem 1.5rem; }

@@ -21,6 +21,18 @@ function loadConsentFrame(wrapper) {
   if (!wrapper) return;
   const iframe = wrapper.querySelector('iframe[data-src]');
   if (!iframe || iframe.getAttribute('src')) return;
+  if (wrapper.classList.contains('gform-wrapper')) {
+    // Formulaire d'une seule page : chaque rechargement alterne confirmation (après « Envoyer »)
+    // et formulaire (« Envoyer une autre réponse »). Sans ça, sur mobile, l'iframe très haute
+    // laisse le visiteur devant un grand blanc, la confirmation étant en haut.
+    let loads = 0;
+    iframe.addEventListener('load', function() {
+      loads++;
+      if (loads < 2) return;
+      wrapper.classList.toggle('gform-sent', loads % 2 === 0);
+      wrapper.scrollIntoView({ block: 'start' });
+    });
+  }
   iframe.setAttribute('src', iframe.dataset.src);
   iframe.classList.remove('hidden');
   wrapper.querySelector('.consent-gate')?.classList.add('hidden');
