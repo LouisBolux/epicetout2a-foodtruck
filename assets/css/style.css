@@ -388,7 +388,7 @@ footer > a, .footer-subpages a, footer .link-like { display: inline-block; paddi
 /* Sticky CTA mobile */
 .sticky-cta {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem;
   background: var(--rouge-profond); border-top: 2px solid var(--or);
   padding: 0.6rem 0.75rem; box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
   transform: translateY(0); transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s; opacity: 1;
@@ -404,7 +404,7 @@ footer > a, .footer-subpages a, footer .link-like { display: inline-block; paddi
 body { padding-bottom: 80px; }
 /* Sur desktop, barre plus fine */
 @media(min-width:701px){
-  .sticky-cta { padding: 0.6rem 2rem; grid-template-columns: repeat(3, minmax(0, 170px)); justify-content: center; }
+  .sticky-cta { padding: 0.6rem 2rem; grid-template-columns: repeat(4, minmax(0, 170px)); justify-content: center; }
 }
 
 /* RGPD */
