@@ -423,3 +423,9 @@ main:focus { outline: none; } /* focus programmatique après le bandeau (tabinde
   .tag .name img { width: 72px; }
   .slate { position: relative; right: auto; bottom: auto; width: auto; margin: 18px 16px 0; }
 }
+
+/* Logos Instagram / Facebook cliquables (carte « Manger aujourd'hui ») */
+.social { display: flex; gap: 14px; margin-top: auto; }
+.social-ico { display: block; width: 56px; height: 56px; border-radius: 14px; transition: transform 0.15s; }
+.social-ico svg { display: block; width: 100%; height: 100%; }
+.social-ico:hover { transform: translateY(-2px); }
