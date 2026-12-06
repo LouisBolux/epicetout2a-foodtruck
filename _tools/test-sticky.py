@@ -27,7 +27,7 @@ PAGES = [
     "prix-foodtruck-privatisation-corse.html",
     "zones-intervention-corse-du-sud.html",
 ]
-TARGETS = (".hero-daily, .sub-hero, .transition-band a, .cta-inline:not(.consent-load-btn), "
+TARGETS = (".hero-daily, .sub-hero, .path.dark .btn, .cta-inline:not(.consent-load-btn), "
            ".cta-offres, .cta-box, #contact, #devis")
 BAR_HEIGHT = 80
 
@@ -77,6 +77,10 @@ def main():
                 page.evaluate("window.scrollTo(0, 0)")
             # Le bandeau est retiré du DOM (pas refusé) : il masquerait la barre pendant les mesures.
             page.evaluate("document.querySelector('.rgpd-banner')?.remove()")
+            # Le bandeau cookies se place à 66 px du bas : la barre ne doit pas dépasser (libellés sur 2 lignes)
+            bar_h = page.evaluate("document.querySelector('.sticky-cta').getBoundingClientRect().height")
+            if bar_h > 66:
+                failures.append(f"{name} : barre d'appel de {bar_h:.1f} px (66 px max)")
             height = page.evaluate("document.documentElement.scrollHeight")
             seen = {True: 0, False: 0}
             y = 0
