@@ -315,17 +315,19 @@
 <body>
 
 <!-- NAV -->
-<nav>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header>
+<nav class="site-nav" aria-label="Navigation principale">
   <span class="brand">Épicétout2A</span>
   <a href="#quotidien">Le foodtruck</a>
   <a href="#retrouver">Nous trouver</a>
   <a href="#privatisation">Privatisation</a>
   <a href="#contact">Devis</a>
-  <button class="nav-burger" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">
+  <button class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="navMobile" onclick="toggleNav(this)">
     <span></span><span></span><span></span>
   </button>
 </nav>
-<div class="nav-mobile-menu" id="navMobile">
+<nav class="nav-mobile-menu" id="navMobile" aria-label="Menu">
   <span class="grp">Le foodtruck</span>
   <a href="/#quotidien" onclick="closeNav()">Au quotidien</a>
   <a href="/#retrouver" onclick="closeNav()">Nous trouver</a>
@@ -337,7 +339,10 @@
   <a href="/seminaire-evenement-entreprise-corse.html">Séminaire &amp; entreprise</a>
   <a href="/location-airstream-corse.html">Location du foodtruck</a>
   <a href="/#contact" class="cta-drawer" onclick="closeNav()">Devis gratuit</a>
-</div>
+</nav>
+</header>
+
+<main id="main">
 
 <!-- ═══════════════════════════════════════
      HERO
@@ -355,7 +360,7 @@
   <span class="geo">Propriano · Olmeto · Sartène · et toute la Corse-du-Sud</span>
   <a href="#contact" class="hero-cta">Réserver mon foodtruck →</a>
   <a href="#retrouver" class="hero-cta-secondary">Voir où on est →</a>
-  <div class="scroll-hint">↓ découvrir</div>
+  <div class="scroll-hint" aria-hidden="true">↓ découvrir</div>
 </div>
 
 <!-- ═══════════════════════════════════════
@@ -394,7 +399,7 @@
       </div>
       <div style="margin-top:1.5rem;">
         <div class="insta-card">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="40" height="40" style="margin-bottom:0.25rem;">
+          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="40" height="40" style="margin-bottom:0.25rem;">
             <radialGradient id="ig" cx="19%" cy="99%" r="108%">
               <stop offset="0" stop-color="#fd5"/>
               <stop offset=".1" stop-color="#fd5"/>
@@ -444,23 +449,23 @@
     <div class="retrouver-info">
       <p>La localisation exacte du jour est toujours sur Instagram. En attendant, voici où on gravite.</p>
       <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;font-family:'Source Sans 3',sans-serif;flex-wrap:wrap;">
-        <span style="color:#FBBC05;font-size:1.1rem;letter-spacing:0.05em;">★★★★★</span>
-        <strong style="font-size:1.15rem;color:var(--brun);">4,9</strong>
+        <span style="color:#FBBC05;font-size:1.1rem;letter-spacing:0.05em;" aria-hidden="true">★★★★★</span>
+        <strong style="font-size:1.15rem;color:var(--brun);">4,9</strong><span class="visually-hidden"> sur 5</span>
         <span style="font-size:0.9rem;color:var(--brun);opacity:0.7;">· 66 avis Google, relevé au 06/12/2026</span>
       </div>
       <p class="form-note" style="text-align:left;margin-bottom:1rem;">Avis collectés et modérés par Google.</p>
       <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
         <a href="https://maps.app.goo.gl/ruJF8FFxzT1jd8uR6" target="_blank" rel="noopener noreferrer" class="btn-google-avis" data-umami-event="click_google_maps">
-          <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M44.5 20H24v8.5h11.7C34.2 33.5 29.6 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c2.9 0 5.6 1.1 7.6 2.8l6-6C34.3 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11 0 19.7-8 19.7-20 0-1.3-.1-2.7-.2-4z"/><path fill="#34A853" d="M6.3 14.7l7 5.1C15 16.2 19.1 13 24 13c2.9 0 5.6 1.1 7.6 2.8l6-6C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#FBBC05" d="M24 44c5.4 0 10.3-1.9 14-5.1l-6.5-5.3C29.7 35.5 27 36 24 36c-5.5 0-10.1-3.4-11.7-8.2l-7 5.4C8.3 39.6 15.6 44 24 44z"/><path fill="#EA4335" d="M44.5 20H24v8.5h11.7c-.9 2.7-2.7 5-5.2 6.4l6.5 5.3C41.1 36.5 44 30.8 44 24c0-1.3-.1-2.7-.5-4z"/></svg>
+          <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M44.5 20H24v8.5h11.7C34.2 33.5 29.6 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c2.9 0 5.6 1.1 7.6 2.8l6-6C34.3 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11 0 19.7-8 19.7-20 0-1.3-.1-2.7-.2-4z"/><path fill="#34A853" d="M6.3 14.7l7 5.1C15 16.2 19.1 13 24 13c2.9 0 5.6 1.1 7.6 2.8l6-6C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#FBBC05" d="M24 44c5.4 0 10.3-1.9 14-5.1l-6.5-5.3C29.7 35.5 27 36 24 36c-5.5 0-10.1-3.4-11.7-8.2l-7 5.4C8.3 39.6 15.6 44 24 44z"/><path fill="#EA4335" d="M44.5 20H24v8.5h11.7c-.9 2.7-2.7 5-5.2 6.4l6.5 5.3C41.1 36.5 44 30.8 44 24c0-1.3-.1-2.7-.5-4z"/></svg>
           Voir nos avis
         </a>
         <a href="https://g.page/r/Ceumim51A5bBEAE/review" target="_blank" rel="noopener noreferrer" class="btn-google-avis btn-laisser-avis" data-umami-event="click_google_review">
-          <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M44.5 20H24v8.5h11.7C34.2 33.5 29.6 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c2.9 0 5.6 1.1 7.6 2.8l6-6C34.3 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11 0 19.7-8 19.7-20 0-1.3-.1-2.7-.2-4z"/><path fill="#34A853" d="M6.3 14.7l7 5.1C15 16.2 19.1 13 24 13c2.9 0 5.6 1.1 7.6 2.8l6-6C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#FBBC05" d="M24 44c5.4 0 10.3-1.9 14-5.1l-6.5-5.3C29.7 35.5 27 36 24 36c-5.5 0-10.1-3.4-11.7-8.2l-7 5.4C8.3 39.6 15.6 44 24 44z"/><path fill="#EA4335" d="M44.5 20H24v8.5h11.7c-.9 2.7-2.7 5-5.2 6.4l6.5 5.3C41.1 36.5 44 30.8 44 24c0-1.3-.1-2.7-.5-4z"/></svg>
-          ★ Laisser un avis
+          <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M44.5 20H24v8.5h11.7C34.2 33.5 29.6 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c2.9 0 5.6 1.1 7.6 2.8l6-6C34.3 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11 0 19.7-8 19.7-20 0-1.3-.1-2.7-.2-4z"/><path fill="#34A853" d="M6.3 14.7l7 5.1C15 16.2 19.1 13 24 13c2.9 0 5.6 1.1 7.6 2.8l6-6C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#FBBC05" d="M24 44c5.4 0 10.3-1.9 14-5.1l-6.5-5.3C29.7 35.5 27 36 24 36c-5.5 0-10.1-3.4-11.7-8.2l-7 5.4C8.3 39.6 15.6 44 24 44z"/><path fill="#EA4335" d="M44.5 20H24v8.5h11.7c-.9 2.7-2.7 5-5.2 6.4l6.5 5.3C41.1 36.5 44 30.8 44 24c0-1.3-.1-2.7-.5-4z"/></svg>
+          <span><span aria-hidden="true">★</span> Laisser un avis</span>
         </a>
         <a href="https://www.tripadvisor.fr/Restaurant_Review-g644100-d34430418-Reviews-Epicetout2A_Chez_Bretelles-Sartene_Corse_du_Sud_Corsica.html" target="_blank" rel="noopener noreferrer" class="btn-google-avis btn-laisser-avis" data-umami-event="click_tripadvisor_review">
-          <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="6.5" cy="13.5" r="3.5" fill="#00AA6C"/><circle cx="17.5" cy="13.5" r="3.5" fill="#00AA6C"/><path d="M12 5C8.13 5 4.63 6.67 2.24 9.36L0 8l2.5 4.5A6.46 6.46 0 0 0 2 14.5C2 18.09 4.91 21 8.5 21c1.93 0 3.67-.83 4.88-2.16A6.46 6.46 0 0 0 17.5 21c3.59 0 6.5-2.91 6.5-6.5 0-.54-.07-1.06-.19-1.56L26 8l-2.24 1.36C21.37 6.67 17.87 5 14 5h-2zm-5.5 6a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm11 0a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z" fill="#34E0A1"/><circle cx="6.5" cy="13.5" r="1.5" fill="white"/><circle cx="17.5" cy="13.5" r="1.5" fill="white"/></svg>
-          ★ Avis TripAdvisor
+          <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="6.5" cy="13.5" r="3.5" fill="#00AA6C"/><circle cx="17.5" cy="13.5" r="3.5" fill="#00AA6C"/><path d="M12 5C8.13 5 4.63 6.67 2.24 9.36L0 8l2.5 4.5A6.46 6.46 0 0 0 2 14.5C2 18.09 4.91 21 8.5 21c1.93 0 3.67-.83 4.88-2.16A6.46 6.46 0 0 0 17.5 21c3.59 0 6.5-2.91 6.5-6.5 0-.54-.07-1.06-.19-1.56L26 8l-2.24 1.36C21.37 6.67 17.87 5 14 5h-2zm-5.5 6a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm11 0a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z" fill="#34E0A1"/><circle cx="6.5" cy="13.5" r="1.5" fill="white"/><circle cx="17.5" cy="13.5" r="1.5" fill="white"/></svg>
+          <span><span aria-hidden="true">★</span> Avis TripAdvisor</span>
         </a>
       </div>
     </div>
@@ -517,51 +522,51 @@
     <div class="offres-list">
       <div class="offre-item">
         <div class="offre-header">
-          <div class="offre-header-left"><span class="offre-icon">💍</span><div><div class="offre-title">Mariage &amp; Fiançailles</div></div></div>
+          <div class="offre-header-left"><span class="offre-icon" aria-hidden="true">💍</span><div><h3 class="offre-title">Mariage &amp; Fiançailles</h3></div></div>
           <span class="offre-toggle">+</span>
         </div>
-        <div class="offre-body"><p>Cocktail dînatoire, brunch champêtre, repas assis sous les étoiles… On s'adapte à votre format, à vos convives et à l'ambiance dont vous rêvez. Le foodtruck s'intègre à votre décor, vos couleurs, votre histoire. Menu 100&nbsp;% fait maison, personnalisé avec vous lors d'un premier échange. Devis sur mesure, sans engagement. <a href="/mariage-corse-du-sud.html" class="offre-link">En savoir plus →</a></p></div>
+        <div class="offre-body"><p>Cocktail dînatoire, brunch champêtre, repas assis sous les étoiles… On s'adapte à votre format, à vos convives et à l'ambiance dont vous rêvez. Le foodtruck s'intègre à votre décor, vos couleurs, votre histoire. Menu 100&nbsp;% fait maison, personnalisé avec vous lors d'un premier échange. Devis sur mesure, sans engagement. <a href="/mariage-corse-du-sud.html" class="offre-link" aria-label="En savoir plus sur le mariage">En savoir plus →</a></p></div>
       </div>
       <div class="offre-item">
         <div class="offre-header">
-          <div class="offre-header-left"><span class="offre-icon">🎉</span><div><div class="offre-title">Anniversaire &amp; Fête privée</div></div></div>
+          <div class="offre-header-left"><span class="offre-icon" aria-hidden="true">🎉</span><div><h3 class="offre-title">Anniversaire &amp; Fête privée</h3></div></div>
           <span class="offre-toggle">+</span>
         </div>
-        <div class="offre-body"><p>Formule conviviale et détendue&nbsp;: buffet, plancha, cuisine du monde ou rustique corse selon vos envies. Idéal pour créer une ambiance différente et mémorable. Service le midi ou le soir. <a href="/anniversaire-fete-privee-corse.html" class="offre-link">En savoir plus →</a></p></div>
+        <div class="offre-body"><p>Formule conviviale et détendue&nbsp;: buffet, plancha, cuisine du monde ou rustique corse selon vos envies. Idéal pour créer une ambiance différente et mémorable. Service le midi ou le soir. <a href="/anniversaire-fete-privee-corse.html" class="offre-link" aria-label="En savoir plus sur les anniversaires et fêtes privées">En savoir plus →</a></p></div>
       </div>
       <div class="offre-item">
         <div class="offre-header">
-          <div class="offre-header-left"><span class="offre-icon">🏢</span><div><div class="offre-title">Séminaire &amp; Team Building</div></div></div>
+          <div class="offre-header-left"><span class="offre-icon" aria-hidden="true">🏢</span><div><h3 class="offre-title">Séminaire &amp; Team Building</h3></div></div>
           <span class="offre-toggle">+</span>
         </div>
-        <div class="offre-body"><p>Repas d'équipe, pause déjeuner de séminaire, team building ou soirée de clôture. Facturation pro, menu adapté à vos contraintes. On se déplace partout en Corse-du-Sud. <a href="/seminaire-evenement-entreprise-corse.html" class="offre-link">En savoir plus →</a></p></div>
+        <div class="offre-body"><p>Repas d'équipe, pause déjeuner de séminaire, team building ou soirée de clôture. Facturation pro, menu adapté à vos contraintes. On se déplace partout en Corse-du-Sud. <a href="/seminaire-evenement-entreprise-corse.html" class="offre-link" aria-label="En savoir plus sur les séminaires et team building">En savoir plus →</a></p></div>
       </div>
       <div class="offre-item">
         <div class="offre-header">
-          <div class="offre-header-left"><span class="offre-icon">🌿</span><div><div class="offre-title">Fête de village &amp; Événement local</div></div></div>
+          <div class="offre-header-left"><span class="offre-icon" aria-hidden="true">🌿</span><div><h3 class="offre-title">Fête de village &amp; Événement local</h3></div></div>
           <span class="offre-toggle">+</span>
         </div>
-        <div class="offre-body"><p>On connaît les fêtes corses, on les aime. Menu adapté aux grandes tablées, service rapide, ambiance garantie. Associations&nbsp;: on construit le devis avec votre budget. <a href="/seminaire-evenement-entreprise-corse.html#formats" class="offre-link">En savoir plus →</a></p></div>
+        <div class="offre-body"><p>On connaît les fêtes corses, on les aime. Menu adapté aux grandes tablées, service rapide, ambiance garantie. Associations&nbsp;: on construit le devis avec votre budget. <a href="/seminaire-evenement-entreprise-corse.html#formats" class="offre-link" aria-label="En savoir plus sur les fêtes de village">En savoir plus →</a></p></div>
       </div>
       <div class="offre-item">
         <div class="offre-header">
-          <div class="offre-header-left"><span class="offre-icon">👨‍👩‍👧‍👦</span><div><div class="offre-title">Repas de famille</div></div></div>
+          <div class="offre-header-left"><span class="offre-icon" aria-hidden="true">👨‍👩‍👧‍👦</span><div><h3 class="offre-title">Repas de famille</h3></div></div>
           <span class="offre-toggle">+</span>
         </div>
         <div class="offre-body"><p>Pour que le repas de famille sorte de l'ordinaire. Cuisine maison, plats généreux, service convivial. On s'adapte à tous les âges et à toutes les envies. Végétariens, allergies, enfants&nbsp;: tout se prévoit.</p></div>
       </div>
       <div class="offre-item">
         <div class="offre-header">
-          <div class="offre-header-left"><span class="offre-icon">🚐</span><div><div class="offre-title">Location du foodtruck</div><div class="offre-sub">Sans cuisinier ni nourriture</div></div></div>
+          <div class="offre-header-left"><span class="offre-icon" aria-hidden="true">🚐</span><div><h3 class="offre-title">Location du foodtruck</h3><div class="offre-sub">Sans cuisinier ni nourriture</div></div></div>
           <span class="offre-toggle">+</span>
         </div>
-        <div class="offre-body"><p>Vous avez un cuistot sous la main, un concept bien à vous, ou vous voulez juste le foodtruck pour son look&nbsp;? On loue le foodtruck seul — sans équipe ni denrées. Idéal pour les tournages, les animations de marque, les événements créatifs ou les projets qui sortent des sentiers battus. Devis sur demande, tout s'étudie. <a href="/location-airstream-corse.html" class="offre-link">En savoir plus →</a></p></div>
+        <div class="offre-body"><p>Vous avez un cuistot sous la main, un concept bien à vous, ou vous voulez juste le foodtruck pour son look&nbsp;? On loue le foodtruck seul — sans équipe ni denrées. Idéal pour les tournages, les animations de marque, les événements créatifs ou les projets qui sortent des sentiers battus. Devis sur demande, tout s'étudie. <a href="/location-airstream-corse.html" class="offre-link" aria-label="En savoir plus sur la location du foodtruck">En savoir plus →</a></p></div>
       </div>
       <div class="offre-item offre-wildcard">
         <div class="offre-header">
-          <div class="offre-header-left"><span class="offre-icon">🤔</span><div><div class="offre-title">Une idée en plus&nbsp;?</div></div></div>
+          <div class="offre-header-left"><span class="offre-icon" aria-hidden="true">🤔</span><div><h3 class="offre-title">Une idée en plus&nbsp;?</h3></div></div>
         </div>
-        <div class="offre-body"><p>On a listé ce qu'on fait… mais honnêtement, on n'a pas pensé à tout. Si vous avez une idée farfelue, originale, ou juste pas prévue dans la liste — demandez-nous un devis quand même. Le pire qu'on puisse dire, c'est non. Et ça nous est rarement arrivé.</p><p style="font-style:normal;font-size:1.3rem;margin-top:0.5rem;">😄</p></div>
+        <div class="offre-body"><p>On a listé ce qu'on fait… mais honnêtement, on n'a pas pensé à tout. Si vous avez une idée farfelue, originale, ou juste pas prévue dans la liste — demandez-nous un devis quand même. Le pire qu'on puisse dire, c'est non. Et ça nous est rarement arrivé.</p><p style="font-style:normal;font-size:1.3rem;margin-top:0.5rem;" aria-hidden="true">😄</p></div>
       </div>
     </div>
     <div style="text-align:center;margin-top:3rem;">
@@ -693,14 +698,16 @@
   </div>
 </div>
 
+</main>
+
 <!-- FOOTER -->
 <footer>
   <strong>Épicétout2A · Chez Bretelles</strong>
   Foodtruck gourmand en Corse-du-Sud · cuisine rustique &amp; exotique · faite maison avec amour<br>
   <a href="https://www.instagram.com/epicetout2a/" target="_blank" rel="noopener noreferrer" data-umami-event="click_instagram">@epicetout2a</a> ·
   <a href="https://maps.app.goo.gl/ruJF8FFxzT1jd8uR6" target="_blank" rel="noopener noreferrer">Google Maps</a> ·
-  <a href="https://g.page/r/Ceumim51A5bBEAE/review" target="_blank" rel="noopener noreferrer" data-umami-event="click_google_review_footer">★ Avis Google</a> ·
-  <a href="https://www.tripadvisor.fr/Restaurant_Review-g644100-d34430418-Reviews-Epicetout2A_Chez_Bretelles-Sartene_Corse_du_Sud_Corsica.html" target="_blank" rel="noopener noreferrer" data-umami-event="click_tripadvisor_footer">★ Avis TripAdvisor</a> ·
+  <a href="https://g.page/r/Ceumim51A5bBEAE/review" target="_blank" rel="noopener noreferrer" data-umami-event="click_google_review_footer"><span aria-hidden="true">★</span> Avis Google</a> ·
+  <a href="https://www.tripadvisor.fr/Restaurant_Review-g644100-d34430418-Reviews-Epicetout2A_Chez_Bretelles-Sartene_Corse_du_Sud_Corsica.html" target="_blank" rel="noopener noreferrer" data-umami-event="click_tripadvisor_footer"><span aria-hidden="true">★</span> Avis TripAdvisor</a> ·
   <a href="#retrouver">Nous trouver</a> ·
   <a href="#contact">Nous contacter</a>
   <p class="footer-entity">Épicétout2A est un foodtruck type Airstream basé à Propriano (Corse-du-Sud, 2A), spécialisé dans la privatisation pour mariages, anniversaires, séminaires et événements d'entreprise. Traiteur mobile intervenant dans toute la Corse-du-Sud&nbsp;: Ajaccio, Sartène, Bonifacio, Porto-Vecchio, Olmeto. Location du foodtruck type Airstream seul possible pour tournages et animations. Cuisine 100&nbsp;% faite maison, tradition corse et influences du monde. Devis gratuit sous 24h.</p>
