@@ -89,7 +89,7 @@ body { font-family: "Source Sans 3", sans-serif; background: var(--creme); color
 .nav-mobile-menu a:last-child { border-bottom: none; background: var(--safran); color: var(--noir); text-align: center; }
 .nav-mobile-menu.open { display: flex; }
 .nav-mobile-menu { max-height: calc(100vh - 54px); overflow-y: auto; }
-body:has(.rgpd-banner:not(.hidden)) .nav-mobile-menu { max-height: calc(100vh - 54px - 230px); } /* place réservée au bandeau */
+html.rgpd-open .nav-mobile-menu { max-height: max(12rem, calc(100vh - 54px - var(--rgpd-space))); max-height: max(12rem, calc(100dvh - 54px - var(--rgpd-space))); } /* place réservée au bandeau */
 .nav-mobile-menu .grp {
   color: var(--or); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em;
   text-transform: uppercase; padding: 1rem 2rem 0.35rem; opacity: 0.85;
@@ -411,9 +411,12 @@ body { padding-bottom: 80px; }
 .rgpd-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; background: var(--noir); border-top: 2px solid var(--safran); padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; box-shadow: 0 -4px 30px rgba(0,0,0,0.5); transform: translateY(0); transition: transform 0.4s ease, bottom 0.35s ease; }
 .rgpd-banner.hidden { transform: translateY(120%); visibility: hidden; transition: transform 0.4s ease, bottom 0.35s ease, visibility 0s 0.4s; }
 /* Au-dessus de la barre d'appel quand elle est affichée ; marge de défilement pour ne pas cacher l'élément focalisé */
-body:has(.sticky-cta:not(.hidden-cta)) .rgpd-banner { bottom: 66px; }
-html:has(.rgpd-banner:not(.hidden)) { scroll-padding-bottom: 230px; }
-body:has(.rgpd-banner:not(.hidden)) { padding-bottom: 230px; } /* bas de page atteignable sous le bandeau */
+html.cta-on .rgpd-banner { bottom: 66px; }
+/* --rgpd-h : hauteur mesurée par main.js ; + 66 px pour la barre d'appel qui peut réapparaître */
+html { --rgpd-space: calc(var(--rgpd-h, 164px) + 66px); }
+html.rgpd-open { scroll-padding-bottom: var(--rgpd-space); }
+html.rgpd-open body { padding-bottom: var(--rgpd-space); } /* bas de page atteignable sous le bandeau */
+main:focus { outline: none; } /* focus programmatique après le bandeau (tabindex -1) */
 .rgpd-text { font-size: 0.8rem; color: rgba(249,243,232,0.7); line-height: 1.6; flex: 1; min-width: 200px; }
 .rgpd-text strong { color: var(--creme); }
 .rgpd-text a { color: var(--safran); text-decoration: underline; }
