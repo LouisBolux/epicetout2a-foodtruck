@@ -37,10 +37,11 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Peut-on faire venir un foodtruck pour un anniversaire en Corse-du-Sud ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Épicétout2A privatise son foodtruck type Airstream pour les anniversaires et fêtes privées partout en Corse-du-Sud. Formule conviviale : buffet, plancha, cuisine du monde ou rustique corse selon vos envies, en service du midi ou du soir." } },
+    { "@type": "Question", "name": "Peut-on faire venir un foodtruck pour un anniversaire en Corse-du-Sud ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Épicétout2A privatise son foodtruck pour les anniversaires et fêtes privées partout en Corse-du-Sud. Formule conviviale : buffet, plancha, cuisine du monde ou rustique corse selon vos envies, en service du midi ou du soir." } },
     { "@type": "Question", "name": "Pour quelles occasions peut-on privatiser le foodtruck ?", "acceptedAnswer": { "@type": "Answer", "text": "Épicétout2A intervient pour les anniversaires, baptêmes, communions, crémaillères, départs à la retraite, repas de famille et fêtes de village en Corse-du-Sud. Pour les associations, le devis se construit avec leur budget. Pour une occasion qui ne figure pas dans cette liste, il suffit de demander un devis." } },
     { "@type": "Question", "name": "Combien de convives le foodtruck peut-il servir ?", "acceptedAnswer": { "@type": "Answer", "text": "Épicétout2A s'adapte à toutes les tailles, d'une vingtaine de personnes à 200 convives : le menu et l'organisation sont ajustés en fonction du nombre." } },
-    { "@type": "Question", "name": "Comment obtenir un devis pour une fête privée ?", "acceptedAnswer": { "@type": "Answer", "text": "Via le formulaire sur epicetout2a.fr : 2 minutes. Christophe répond sous 24 h pour construire le menu ensemble et établir un devis gratuit et sans engagement." } }
+    { "@type": "Question", "name": "Comment obtenir un devis pour une fête privée ?", "acceptedAnswer": { "@type": "Answer", "text": "Via le formulaire sur epicetout2a.fr : 2 minutes. Christophe répond sous 24 h pour construire le menu ensemble et établir un devis gratuit et sans engagement." } },
+    { "@type": "Question", "name": "Combien coûte le foodtruck pour un anniversaire ou une fête privée ?", "acceptedAnswer": { "@type": "Answer", "text": "Comptez environ 35 € par personne, selon le menu, le nombre de convives et le lieu en Corse-du-Sud. Christophe donne l'ordre de grandeur dès le premier échange, puis un devis gratuit et sans engagement sous 24 h." } }
   ]
 }
 </script>
@@ -62,16 +63,18 @@
 </head>
 <body>
 
-<nav>
-  <a href="/" class="brand" style="text-decoration:none;color:inherit;">Épicétout2A</a>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header>
+<nav class="site-nav" aria-label="Navigation principale">
+  <a href="/" class="brand">Épicétout2A</a>
   <a href="/#quotidien">Le foodtruck</a>
   <a href="/#privatisation">Privatisation</a>
   <a href="#devis">Devis</a>
-  <button class="nav-burger" aria-label="Menu" aria-expanded="false" onclick="toggleNav(this)">
+  <button class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="navMobile" onclick="toggleNav(this)">
     <span></span><span></span><span></span>
   </button>
 </nav>
-<div class="nav-mobile-menu" id="navMobile">
+<nav class="nav-mobile-menu" id="navMobile" aria-label="Menu">
   <span class="grp">Le foodtruck</span>
   <a href="/#quotidien" onclick="closeNav()">Au quotidien</a>
   <a href="/#retrouver" onclick="closeNav()">Nous trouver</a>
@@ -81,9 +84,12 @@
   <a href="/mariage-corse-du-sud.html">Mariage</a>
   <a href="/anniversaire-fete-privee-corse.html">Anniversaire &amp; fête privée</a>
   <a href="/seminaire-evenement-entreprise-corse.html">Séminaire &amp; entreprise</a>
-  <a href="/location-airstream-corse.html">Location du foodtruck</a>
+  <a href="/location-foodtruck-corse.html">Location du foodtruck</a>
   <a href="#devis" class="cta-drawer" onclick="closeNav()">Devis gratuit</a>
-</div>
+</nav>
+</header>
+
+<main id="main">
 
 <div class="sub-hero">
   <h1>Foodtruck pour votre anniversaire<br>ou votre fête</h1>
@@ -92,7 +98,7 @@
 </div>
 
 <div class="content-page">
-  <p class="breadcrumb"><a href="/">Épicétout2A</a> › Anniversaire &amp; fête privée</p>
+  <nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="/">Épicétout2A</a></li> <li><span aria-hidden="true">›</span> <span aria-current="page">Anniversaire &amp; fête privée</span></li></ol></nav>
 
   <h2>La formule</h2>
   <p>Conviviale et détendue : buffet, plancha, cuisine du monde ou rustique corse selon vos envies. Service le midi ou le soir. Cuisine 100&nbsp;% faite maison.</p>
@@ -109,6 +115,21 @@
 
   <h2>Le menu</h2>
   <p>Pas de formule imposée. On part de vos envies, du nombre de convives et de votre budget, et on construit ensemble. De 20 à 200 personnes, on ajuste l'organisation. Végétariens, allergies, enfants&nbsp;: tout se prévoit.</p>
+
+  <h2>Qui cuisine&nbsp;?</h2>
+  <figure class="cook-photo"><img src="assets/images/christophe-truck.webp" alt="Christophe sourit à la fenêtre éclairée du foodtruck, le soir, à côté des ardoises du menu ; Bretelle, sa chienne, est couchée sous le foodtruck." width="1200" height="870" loading="lazy"><figcaption>Sous le foodtruck, Bretelle, ma chienne.</figcaption></figure>
+  <p>Moi, Christophe. Tout est fait maison, le jour de votre fête.</p>
+  <h3>Mes classiques</h3>
+  <div class="dishes">
+    <figure><img src="assets/images/plat-nems.webp" alt="Nems maison roulés à la main" width="600" height="600" loading="lazy"><figcaption>Nems maison</figcaption></figure>
+    <figure><img src="assets/images/plat-travers.webp" alt="Travers de porc laqués à la sauce barbecue maison" width="600" height="600" loading="lazy"><figcaption>Ribs de porc sauce barbecue</figcaption></figure>
+    <figure><img src="assets/images/plat-curry.webp" alt="Curry coco aux patates douces" width="600" height="600" loading="lazy"><figcaption>Curry coco et patates douces</figcaption></figure>
+    <figure><img src="assets/images/plat-burger.webp" alt="Burger maison et frites dans une barquette" width="600" height="600" loading="lazy"><figcaption>Burger maison</figcaption></figure>
+    <figure><img src="assets/images/plat-bastilla.webp" alt="Bastilla dorée, feuilles de pâte filo croustillantes" width="600" height="600" loading="lazy"><figcaption>Bastilla en pâte filo</figcaption></figure>
+    <figure><img src="assets/images/plat-ragout.webp" alt="Ragoût de porc aux olives, et polenta grillée" width="600" height="600" loading="lazy"><figcaption>Ragoût de porc aux olives et polenta, à la corse</figcaption></figure>
+    <figure><img src="assets/images/plat-frites.webp" alt="Barquettes de frites maison, avec nems et tenders" width="600" height="600" loading="lazy"><figcaption>Frites maison</figcaption></figure>
+  </div>
+  <p>Pour votre fête, on compose le menu avec vous.</p>
 
   <h2>Où on se déplace</h2>
   <p>Dans toute la Corse-du-Sud&nbsp;: Propriano, Olmeto, Sartène, Ajaccio, Bonifacio, Porto-Vecchio et les villages alentours. Plus loin sur demande.</p>
@@ -129,7 +150,7 @@
     <dt>Midi ou soir&nbsp;?</dt>
     <dd>Les deux.</dd>
     <dt>Combien ça coûte&nbsp;?</dt>
-    <dd>Ça dépend de l'événement, du nombre de convives et du menu. <a href="/prix-foodtruck-privatisation-corse.html">Devis gratuit sous 24h</a>.</dd>
+    <dd>Environ 35&nbsp;€ par personne, selon le menu et le nombre d'invités. Je vous donne l'ordre de grandeur dès le premier échange. <a href="/prix-foodtruck-privatisation-corse.html">Voir les prix</a></dd>
   </dl>
 </div>
 
@@ -141,7 +162,7 @@
 
   <p>Parlez-nous de votre fête — date, lieu, nombre de convives. Je vous réponds sous 24 h.</p>
   <p>Chemin, pente, herbe&nbsp;? Envoyez-moi deux photos par SMS ou <a href="https://wa.me/33681302157" target="_blank" rel="noopener" data-umami-event="click_contact_whatsapp" style="color:var(--rouge);font-weight:600;">WhatsApp</a>.<br>Une question&nbsp;? Appelez-moi au <a href="tel:+33681302157" data-umami-event="click_contact_appeler" style="color:var(--rouge);font-weight:600;white-space:nowrap;">06 81 30 21 57</a>. — Christophe</p>
-  <div class="gform-wrapper" data-consent-frame>
+  <div class="gform-wrapper" data-consent-frame="forms">
     <div class="consent-gate">
       <p>Formulaire hébergé par Google Forms, qui dépose ses propres cookies au chargement.</p>
       <button type="button" class="cta-inline consent-load-btn" data-consent-load>Afficher le formulaire</button>
@@ -172,9 +193,11 @@
     <a href="/mariage-corse-du-sud.html" class="l-rouge">Mariage →</a>
     <a href="/seminaire-evenement-entreprise-corse.html" class="l-maquis">Séminaire &amp; entreprise →</a>
     <a href="/prix-foodtruck-privatisation-corse.html" class="l-terracotta">Prix →</a>
-    <a href="/location-airstream-corse.html">Location du foodtruck →</a>
+    <a href="/location-foodtruck-corse.html">Location du foodtruck →</a>
   </div>
 </div>
+
+</main>
 
 <footer>
   <strong>Épicétout2A · Chez Bretelles</strong>
@@ -185,7 +208,7 @@
   <p class="footer-subpages">
     <a href="/mentions-legales.html">Mentions légales</a> ·
     <a href="/confidentialite.html">Confidentialité &amp; cookies</a> ·
-    <a href="#" onclick="manageCookies(this);return false;">Gérer mes cookies</a>
+    <button type="button" class="link-like" onclick="manageCookies()">Gérer mes cookies</button>
   </p>
 </footer>
 
@@ -194,14 +217,6 @@
   <a href="https://www.instagram.com/epicetout2a/" target="_blank" rel="noopener noreferrer" class="sticky-alt" data-umami-event="click_sticky_instagram">Menu du jour</a>
   <a href="tel:+33681302157" class="sticky-alt" data-umami-event="click_sticky_appeler">Appeler</a>
   <a href="#devis" data-umami-event="click_sticky_devis">Devis</a>
-</div>
-
-<div class="rgpd-banner" id="rgpdBanner">
-  <p class="rgpd-text"><strong>Ce site utilise des services tiers.</strong> Le formulaire de devis (Google Forms) dépose ses propres cookies lors de son affichage. Vous pouvez les accepter globalement, ou choisir de les afficher un par un. En savoir plus&nbsp;: <a href="/confidentialite.html">confidentialité &amp; cookies</a>.</p>
-  <div class="rgpd-actions">
-    <button class="rgpd-refuse" onclick="refuseRgpd()">Refuser</button>
-    <button class="rgpd-accept" onclick="acceptRgpd()">Accepter</button>
-  </div>
 </div>
 
 <script src="assets/js/main.js"></script>
