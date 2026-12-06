@@ -273,8 +273,11 @@ nav a:hover { color: var(--creme); }
 .gform-wrapper { width: 100%; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(61,43,31,0.10); border: 1.5px solid var(--ecru); margin-top: 0.5rem; }
 .gform-wrapper iframe { display: block; min-height: 1300px; }
 /* Mobile : iframe plus haute que le formulaire pour éviter le scroll imbriqué.
-   Mesuré : ~2300 px pour une iframe de 308 px (écran 375), ~2500 px à 253 px (écran 320), + marge pour les messages d'erreur. */
-@media(max-width:700px){ .gform-wrapper iframe { min-height: 0; height: 2450px; } }
+   Mesuré : ~2300 px pour une iframe de 308 px (écran 375), ~2500 px à 253 px (écran 320),
+   ~2010 px à 433 px (écran 500), ~1840 px à 633 px (écran 700), + marge pour les messages d'erreur.
+   À re-mesurer si des questions sont ajoutées au Google Form. */
+@media(max-width:700px){ .gform-wrapper iframe { min-height: 0; height: 2150px; } }
+@media(max-width:500px){ .gform-wrapper iframe { height: 2450px; } }
 @media(max-width:360px){ .gform-wrapper iframe { height: 2700px; } }
 
 /* Consent gate — cookies tiers chargés uniquement après action explicite */
