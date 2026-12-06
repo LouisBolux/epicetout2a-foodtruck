@@ -18,7 +18,7 @@ document.addEventListener('keydown', function(e) {
 });
 // Liens vers un nouvel onglet : signalés aux lecteurs d'écran
 document.querySelectorAll('a[target="_blank"]').forEach(function(a) {
-  a.insertAdjacentHTML('beforeend', '<span class="visually-hidden"> (nouvel onglet)</span>');
+  a.insertAdjacentHTML('beforeend', '<span class="visually-hidden" lang="fr"> (nouvel onglet)</span>');
 });
 function toggleFaq(btn) {
   const item = btn.parentElement;
