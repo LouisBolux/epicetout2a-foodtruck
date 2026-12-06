@@ -455,6 +455,18 @@ body:has(.rgpd-banner:not(.hidden)) { padding-bottom: 230px; } /* bas de page at
 .format-card, .usecase { background: var(--ecru); color: var(--brun); border-left: 4px solid var(--rouge); border-radius: 0 8px 8px 0; padding: 1.25rem 1.5rem; }
 .format-card strong, .usecase strong { display: block; font-family: "Playfair Display", serif; font-size: 1.1rem; color: var(--rouge); margin-bottom: 0.4rem; }
 
+/* Bloc « Qui cuisine » + plats (accueil, mariage, anniversaire, séminaire) */
+.cook-section { background: var(--ecru); border-bottom: 1px solid rgba(61,43,31,0.15); }
+.cook-section .daily-inner { row-gap: 2.5rem; }
+.cook-dishes { grid-column: 1 / -1; }
+.cook-dishes h3 { font-family: "Playfair Display", serif; font-size: 1.3rem; color: var(--rouge); margin-bottom: 1rem; }
+.content-page .cook-photo { margin-bottom: 1.5rem; }
+.cook-photo img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 8px 32px rgba(0,0,0,0.15); }
+.cook-photo figcaption { margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8; }
+.dishes { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.75rem; margin: 0 0 1rem; }
+.dishes img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.dishes figcaption { margin-top: 0.35rem; font-size: 0.95rem; font-weight: 600; line-height: 1.3; color: var(--brun); }
+
 /* Tableau de facteurs de prix / infos (page tarifs) */
 .info-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
 .info-table th, .info-table td { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid rgba(93,62,42,0.15); vertical-align: top; }
