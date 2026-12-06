@@ -143,7 +143,7 @@
 
   <p>Dites-nous où et quand — on vous établit un devis gratuit sous 24h, déplacement compris.</p>
   <p>Une question&nbsp;? Appelez-moi au <a href="tel:+33681302157" data-umami-event="click_contact_appeler" style="color:var(--rouge);font-weight:600;white-space:nowrap;">06 81 30 21 57</a>. — Christophe<br><a href="https://wa.me/33681302157" target="_blank" rel="noopener" data-umami-event="click_contact_whatsapp" style="color:var(--rouge);font-weight:600;">WhatsApp</a></p>
-  <div class="gform-wrapper" data-consent-frame>
+  <div class="gform-wrapper" data-consent-frame="forms">
     <div class="consent-gate">
       <p>Formulaire hébergé par Google Forms, qui dépose ses propres cookies au chargement.</p>
       <button type="button" class="cta-inline consent-load-btn" data-consent-load>Afficher le formulaire</button>
@@ -187,7 +187,7 @@
   <p class="footer-subpages">
     <a href="/mentions-legales.html">Mentions légales</a> ·
     <a href="/confidentialite.html">Confidentialité &amp; cookies</a> ·
-    <a href="#" onclick="manageCookies(this);return false;">Gérer mes cookies</a>
+    <button type="button" class="link-like" onclick="manageCookies()">Gérer mes cookies</button>
   </p>
 </footer>
 
@@ -196,14 +196,6 @@
   <a href="https://www.instagram.com/epicetout2a/" target="_blank" rel="noopener noreferrer" class="sticky-alt" data-umami-event="click_sticky_instagram">Menu du jour</a>
   <a href="tel:+33681302157" class="sticky-alt" data-umami-event="click_sticky_appeler">Appeler</a>
   <a href="#devis" data-umami-event="click_sticky_devis">Devis</a>
-</div>
-
-<div class="rgpd-banner" id="rgpdBanner">
-  <p class="rgpd-text"><strong>Ce site utilise des services tiers.</strong> Le formulaire de devis (Google Forms) dépose ses propres cookies lors de son affichage. Vous pouvez les accepter globalement, ou choisir de les afficher un par un. En savoir plus&nbsp;: <a href="/confidentialite.html">confidentialité &amp; cookies</a>.</p>
-  <div class="rgpd-actions">
-    <button class="rgpd-refuse" onclick="refuseRgpd()">Refuser</button>
-    <button class="rgpd-accept" onclick="acceptRgpd()">Accepter</button>
-  </div>
 </div>
 
 <script src="assets/js/main.js"></script>

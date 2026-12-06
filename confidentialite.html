@@ -72,20 +72,20 @@
   <h2>Cookies &amp; traceurs utilisés</h2>
   <table class="info-table">
     <tbody>
-      <tr><th>Cookie technique</th><td><code>rgpd_ok</code> (localStorage) — mémorise votre choix, valable pour l'ensemble des services Google du site (formulaire et carte confondus). Pas de consentement requis (finalité strictement technique). Conservation&nbsp;: jusqu'à effacement par vous.</td></tr>
+      <tr><th>Stockage technique</th><td><code>consent</code> (localStorage) — mémorise votre choix pour chaque service (formulaire, carte). Pas de consentement requis (finalité strictement technique). Conservation&nbsp;: 13&nbsp;mois, puis le bandeau vous redemande.</td></tr>
       <tr><th>Google Forms</th><td>Cookies déposés par Google au moment où vous affichez le formulaire de devis. Voir la <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener noreferrer">politique cookies de Google</a>.</td></tr>
       <tr><th>Google Maps</th><td>Cookies déposés par Google au moment où vous affichez la carte de localisation. Même politique que ci-dessus.</td></tr>
       <tr><th>Polices d'écriture</th><td>Les polices sont servies par Bunny Fonts (bunny.net), alternative européenne conçue pour le RGPD&nbsp;: aucun cookie déposé, aucune adresse IP conservée, aucun profilage.</td></tr>
     </tbody>
   </table>
   <p>Ce site n'utilise <strong>aucun cookie publicitaire ni traceur analytique tiers</strong> — aucune donnée n'est collectée à des fins de mesure d'audience ou de ciblage publicitaire.</p>
-  <p>À votre première visite, un bandeau propose d'accepter ou de refuser ces services. En cas de refus, le formulaire et la carte restent masqués, remplacés chacun par un bouton « Afficher »&nbsp;: activer l'un ou l'autre (ou accepter via le bandeau) vaut acceptation pour les deux, sur toutes les pages du site. Vous pouvez revenir sur ce choix à tout moment via « Gérer mes cookies » en bas de page.</p>
+  <p>À votre première visite, un bandeau propose d'accepter ou de refuser ces services. En cas de refus, le formulaire et la carte restent masqués, remplacés chacun par un bouton « Afficher »&nbsp;: afficher l'un n'active pas l'autre. Votre choix vaut pour toutes les pages du site. Vous pouvez le changer à tout moment via « Gérer mes cookies » en bas de page.</p>
 
   <h2>Vos droits</h2>
   <p>Conformément aux articles 15 à 22 du RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité sur vos données. Pour les exercer, écrivez à <a href="mailto:epicetout2a@gmail.com">epicetout2a@gmail.com</a>&nbsp;; réponse sous un mois. Vous pouvez aussi saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">www.cnil.fr</a>).</p>
   <p>Les liens vers <a href="https://www.instagram.com/epicetout2a/" target="_blank" rel="noopener noreferrer">@epicetout2a</a> renvoient vers Instagram, régi par sa propre politique de confidentialité — aucun contenu Instagram n'est intégré sur ce site.</p>
 
-  <p style="margin-top:2.5rem;font-size:0.85rem;opacity:0.6;">Dernière mise à jour&nbsp;: 17 août 2026.</p>
+  <p style="margin-top:2.5rem;font-size:0.85rem;opacity:0.6;">Dernière mise à jour&nbsp;: 6 décembre 2026.</p>
 </div>
 
 <footer>
@@ -97,7 +97,7 @@
   <p class="footer-subpages">
     <a href="/mentions-legales.html">Mentions légales</a> ·
     <a href="/confidentialite.html">Confidentialité &amp; cookies</a> ·
-    <a href="#" onclick="manageCookies(this);return false;">Gérer mes cookies</a>
+    <button type="button" class="link-like" onclick="manageCookies()">Gérer mes cookies</button>
   </p>
 </footer>
 

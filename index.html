@@ -427,7 +427,7 @@
       <h2>Aux alentours de Propriano</h2>
       <div class="rule"></div>
     </div>
-    <div class="retrouver-map" data-consent-frame>
+    <div class="retrouver-map" data-consent-frame="maps">
       <div class="consent-gate">
         <p>Carte Google Maps — dépose des cookies au chargement.</p>
         <button type="button" class="cta-inline consent-load-btn" data-consent-load>Afficher la carte</button>
@@ -591,7 +591,7 @@
 
   <p>Remplissez le formulaire ci-dessous — je vous réponds sous 24 h pour construire votre menu ensemble.</p>
   <p>Une question&nbsp;? Appelez-moi au <a href="tel:+33681302157" data-umami-event="click_contact_appeler" style="color:var(--rouge);font-weight:600;white-space:nowrap;">06 81 30 21 57</a>. — Christophe<br><a href="https://wa.me/33681302157" target="_blank" rel="noopener" data-umami-event="click_contact_whatsapp" style="color:var(--rouge);font-weight:600;">WhatsApp</a></p>
-  <div class="gform-wrapper" data-consent-frame>
+  <div class="gform-wrapper" data-consent-frame="forms">
     <div class="consent-gate">
       <p>Formulaire hébergé par Google Forms, qui dépose ses propres cookies au chargement.</p>
       <button type="button" class="cta-inline consent-load-btn" data-consent-load>Afficher le formulaire</button>
@@ -715,7 +715,7 @@
   <p class="footer-subpages">
     <a href="/mentions-legales.html">Mentions légales</a> ·
     <a href="/confidentialite.html">Confidentialité &amp; cookies</a> ·
-    <a href="#" onclick="manageCookies(this);return false;">Gérer mes cookies</a>
+    <button type="button" class="link-like" onclick="manageCookies()">Gérer mes cookies</button>
   </p>
   <p class="footer-capi">
     <a href="https://capi.corsica/" target="_blank" rel="noopener noreferrer"><img src="assets/images/capi-logo.svg" alt="CAPI — Corse Active Pour l'Initiative" height="80" loading="lazy"></a>
@@ -727,15 +727,6 @@
   <a href="https://maps.app.goo.gl/ruJF8FFxzT1jd8uR6" target="_blank" rel="noopener noreferrer" class="sticky-alt" data-umami-event="click_sticky_itineraire">Itinéraire</a>
   <a href="tel:+33681302157" class="sticky-alt" data-umami-event="click_sticky_appeler">Appeler</a>
   <a href="#contact" data-umami-event="click_sticky_devis">Devis</a>
-</div>
-
-<!-- RGPD -->
-<div class="rgpd-banner" id="rgpdBanner">
-  <p class="rgpd-text"><strong>Ce site utilise des services tiers.</strong> Le formulaire de devis (Google Forms) et la carte (Google Maps) déposent leurs propres cookies lors de leur affichage. Vous pouvez les accepter globalement, ou choisir de les afficher un par un. En savoir plus&nbsp;: <a href="/confidentialite.html">confidentialité &amp; cookies</a>.</p>
-  <div class="rgpd-actions">
-    <button class="rgpd-refuse" onclick="refuseRgpd()">Refuser</button>
-    <button class="rgpd-accept" onclick="acceptRgpd()">Accepter</button>
-  </div>
 </div>
 
 <script src="assets/js/main.js"></script>

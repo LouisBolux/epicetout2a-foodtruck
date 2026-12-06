@@ -345,6 +345,9 @@ footer { background: var(--noir); color: rgba(249,243,232,0.3); text-align: cent
 footer strong { display: block; color: rgba(249,243,232,0.65); font-family: "Playfair Display", serif; font-size: 1rem; margin-bottom: 0.5rem; }
 footer a { color: rgba(249,243,232,0.4); text-decoration: none; }
 footer a:hover { color: rgba(249,243,232,0.7); }
+/* « Gérer mes cookies » : bouton présenté comme les liens du pied de page */
+footer .link-like { background: none; border: 0; padding: 0; font: inherit; color: rgba(249,243,232,0.5); cursor: pointer; }
+footer .link-like:hover { color: rgba(249,243,232,0.7); }
 .footer-entity { margin-top: 1.5rem; font-size: 0.7rem; opacity: 0.25; max-width: 640px; margin-left: auto; margin-right: auto; line-height: 1.6; }
 .footer-subpages { margin-top: 1rem; font-size: 0.75rem; opacity: 0.35; }
 .footer-subpages a { color: rgba(249,243,232,0.5); text-decoration: none; }
@@ -375,8 +378,12 @@ body { padding-bottom: 80px; }
 }
 
 /* RGPD */
-.rgpd-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; background: var(--noir); border-top: 2px solid var(--safran); padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; box-shadow: 0 -4px 30px rgba(0,0,0,0.5); transform: translateY(0); transition: transform 0.4s ease; }
-.rgpd-banner.hidden { transform: translateY(120%); }
+.rgpd-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; background: var(--noir); border-top: 2px solid var(--safran); padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; box-shadow: 0 -4px 30px rgba(0,0,0,0.5); transform: translateY(0); transition: transform 0.4s ease, bottom 0.35s ease; }
+.rgpd-banner.hidden { transform: translateY(120%); visibility: hidden; transition: transform 0.4s ease, bottom 0.35s ease, visibility 0s 0.4s; }
+/* Au-dessus de la barre d'appel quand elle est affichée ; marge de défilement pour ne pas cacher l'élément focalisé */
+body:has(.sticky-cta:not(.hidden-cta)) .rgpd-banner { bottom: 66px; }
+html:has(.rgpd-banner:not(.hidden)) { scroll-padding-bottom: 230px; }
+body:has(.rgpd-banner:not(.hidden)) { padding-bottom: 230px; } /* bas de page atteignable sous le bandeau */
 .rgpd-text { font-size: 0.8rem; color: rgba(249,243,232,0.7); line-height: 1.6; flex: 1; min-width: 200px; }
 .rgpd-text strong { color: var(--creme); }
 .rgpd-text a { color: var(--safran); text-decoration: underline; }
@@ -384,7 +391,7 @@ body { padding-bottom: 80px; }
 .rgpd-accept { background: var(--safran); color: var(--noir); border: none; border-radius: 4px; padding: 0.6rem 1.25rem; font-weight: 700; font-size: 0.8rem; cursor: pointer; font-family: "Source Sans 3", sans-serif; }
 .rgpd-refuse { background: transparent; color: rgba(249,243,232,0.7); border: 1.5px solid rgba(249,243,232,0.3); border-radius: 4px; padding: 0.6rem 1.25rem; font-weight: 700; font-size: 0.8rem; cursor: pointer; font-family: "Source Sans 3", sans-serif; }
 .rgpd-refuse:hover { border-color: rgba(249,243,232,0.6); }
-@media(max-width:700px){ .rgpd-banner { flex-direction: column; align-items: flex-start; padding: 1rem 1.25rem; } .rgpd-actions { width: 100%; } .rgpd-accept, .rgpd-refuse { flex: 1; text-align: center; } }
+@media(max-width:700px){ .rgpd-banner { flex-direction: column; align-items: stretch; gap: 0.6rem; padding: 0.75rem 1rem; } .rgpd-text { line-height: 1.45; } .rgpd-actions { width: 100%; } .rgpd-accept, .rgpd-refuse { flex: 1; text-align: center; } }
 
 
 /* ═══════════════════════════════════════

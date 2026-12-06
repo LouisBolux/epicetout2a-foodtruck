@@ -37,44 +37,89 @@ function loadConsentFrame(wrapper) {
   iframe.classList.remove('hidden');
   wrapper.querySelector('.consent-gate')?.classList.add('hidden');
 }
-function loadAllConsentFrames() {
-  document.querySelectorAll('[data-consent-frame]').forEach(loadConsentFrame);
+// Consentement par service (data-consent-frame="forms" | "maps"), daté :
+// au-delà de 13 mois (recommandation CNIL), le bandeau redemande.
+const CONSENT_KEY = 'consent';
+const CONSENT_MAX_AGE = 395 * 24 * 3600 * 1000;
+function readConsent() {
+  try {
+    const c = JSON.parse(localStorage.getItem(CONSENT_KEY));
+    if (c && Date.now() - c.t < CONSENT_MAX_AGE) return c;
+  } catch(e) {}
+  return null;
+}
+function saveConsent(c) {
+  c.t = Date.now();
+  // Stockage bloqué : le choix vaut pour cette page seulement, le bandeau reviendra.
+  try {
+    localStorage.setItem(CONSENT_KEY, JSON.stringify(c));
+    localStorage.removeItem('rgpd_ok'); // ancien consentement groupé, sans date
+  } catch(e) {}
+}
+function loadConsentedFrames(c) {
+  document.querySelectorAll('[data-consent-frame]').forEach(function(w) {
+    if (c[w.dataset.consentFrame]) loadConsentFrame(w);
+  });
+}
+// Bandeau construit ici : absent sans JS, pas de flash pour qui a déjà choisi,
+// un seul texte pour toutes les pages, placé en tête du DOM (atteint en premier au clavier).
+let rgpdBanner = null;
+let rgpdOpener = null;
+function showRgpdBanner(fromButton) {
+  if (!rgpdBanner) {
+    rgpdBanner = document.createElement('div');
+    rgpdBanner.className = 'rgpd-banner';
+    rgpdBanner.setAttribute('role', 'region');
+    rgpdBanner.setAttribute('aria-label', 'Cookies');
+    rgpdBanner.innerHTML =
+      '<p class="rgpd-text"><strong>Cookies Google</strong>&nbsp;: le formulaire de devis et la carte en déposent quand ils s\'affichent. Tout accepter, ou refuser et afficher chacun plus tard. <a href="/confidentialite.html">En savoir plus</a></p>' +
+      '<div class="rgpd-actions"><button type="button" class="rgpd-refuse">Refuser</button><button type="button" class="rgpd-accept">Accepter</button></div>';
+    rgpdBanner.querySelector('.rgpd-refuse').addEventListener('click', refuseRgpd);
+    rgpdBanner.querySelector('.rgpd-accept').addEventListener('click', acceptRgpd);
+    document.body.prepend(rgpdBanner);
+  }
+  rgpdBanner.classList.remove('hidden');
+  if (fromButton) {
+    rgpdOpener = document.activeElement;
+    rgpdBanner.querySelector('button').focus();
+  }
+}
+function hideRgpdBanner() {
+  if (!rgpdBanner) return;
+  rgpdBanner.classList.add('hidden');
+  if (rgpdOpener) { rgpdOpener.focus(); rgpdOpener = null; }
 }
 function acceptRgpd() {
-  document.getElementById('rgpdBanner')?.classList.add('hidden');
-  try { localStorage.setItem('rgpd_ok', '1'); } catch(e) {}
-  loadAllConsentFrames();
+  const c = { forms: true, maps: true };
+  saveConsent(c);
+  hideRgpdBanner();
+  loadConsentedFrames(c);
 }
 function refuseRgpd() {
-  document.getElementById('rgpdBanner')?.classList.add('hidden');
-  try { localStorage.setItem('rgpd_ok', '0'); } catch(e) {}
+  saveConsent({ forms: false, maps: false });
+  hideRgpdBanner();
+  // Rouvert via « Gérer mes cookies » après un accord : décharge les iframes déjà affichées.
+  if (document.querySelector('[data-consent-frame] iframe[src]')) location.reload();
 }
 document.querySelectorAll('[data-consent-frame] [data-consent-load]').forEach(function(btn) {
   btn.addEventListener('click', function() {
-    // Un clic explicite sur un embed vaut acceptation globale : évite de re-demander sur chaque page.
-    loadConsentFrame(btn.closest('[data-consent-frame]'));
-    acceptRgpd();
+    // Un clic sur un embed n'accepte que ce service (pas la carte quand on affiche le formulaire).
+    const wrapper = btn.closest('[data-consent-frame]');
+    loadConsentFrame(wrapper);
+    const c = readConsent() || {};
+    c[wrapper.dataset.consentFrame] = true;
+    saveConsent(c);
+    rgpdOpener = null; // garder le focus ici, pas de saut vers « Gérer mes cookies »
+    hideRgpdBanner();
   });
 });
-function manageCookies(el) {
-  try { localStorage.removeItem('rgpd_ok'); } catch(e) {}
-  if (document.getElementById('rgpdBanner')) {
-    location.reload();
-    return;
-  }
-  if (!el) return;
-  if (!el.dataset.originalText) el.dataset.originalText = el.textContent;
-  clearTimeout(el._resetTimer);
-  el.textContent = 'Cookies réinitialisés ✓';
-  el._resetTimer = setTimeout(function() { el.textContent = el.dataset.originalText; }, 2500);
+function manageCookies() {
+  showRgpdBanner(true);
 }
 (function() {
-  let choice = null;
-  try { choice = localStorage.getItem('rgpd_ok'); } catch(e) {}
-  if (choice !== null) {
-    document.getElementById('rgpdBanner')?.classList.add('hidden');
-    if (choice === '1') loadAllConsentFrames();
-  }
+  const c = readConsent();
+  if (c) loadConsentedFrames(c);
+  else showRgpdBanner(false);
 })();
 
 // Sticky CTA : se masque tant qu'un CTA en-page (ou le formulaire) est visible
