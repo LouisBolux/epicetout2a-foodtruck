@@ -73,7 +73,7 @@ function loadConsentedFrames(c) {
   });
 }
 // Bandeau construit ici : absent sans JS, pas de flash pour qui a déjà choisi,
-// un seul texte pour toutes les pages, placé en tête du DOM (atteint en premier au clavier).
+// un seul texte pour toutes les pages, placé juste après le lien d'évitement (atteint au 2e Tab).
 let rgpdBanner = null;
 let rgpdOpener = null;
 function showRgpdBanner(fromButton) {
@@ -87,18 +87,36 @@ function showRgpdBanner(fromButton) {
       '<div class="rgpd-actions"><button type="button" class="rgpd-refuse">Refuser</button><button type="button" class="rgpd-accept">Accepter</button></div>';
     rgpdBanner.querySelector('.rgpd-refuse').addEventListener('click', refuseRgpd);
     rgpdBanner.querySelector('.rgpd-accept').addEventListener('click', acceptRgpd);
-    document.body.prepend(rgpdBanner);
+    const skip = document.querySelector('.skip-link');
+    if (skip) skip.after(rgpdBanner); else document.body.prepend(rgpdBanner);
+    // Remesure si le bandeau change de taille (polices chargées, rotation, zoom texte).
+    if ('ResizeObserver' in window) new ResizeObserver(syncRgpdLayout).observe(rgpdBanner);
   }
   rgpdBanner.classList.remove('hidden');
+  syncRgpdLayout();
   if (fromButton) {
     rgpdOpener = document.activeElement;
     rgpdBanner.querySelector('button').focus();
   }
 }
+// Classe + hauteur réelle sur <html> : la CSS réserve la place sans :has() ni valeur fixe.
+function syncRgpdLayout() {
+  const open = !!rgpdBanner && !rgpdBanner.classList.contains('hidden');
+  document.documentElement.classList.toggle('rgpd-open', open);
+  if (open) document.documentElement.style.setProperty('--rgpd-h', rgpdBanner.offsetHeight + 'px');
+}
+window.addEventListener('resize', syncRgpdLayout); // repli sans ResizeObserver
 function hideRgpdBanner() {
   if (!rgpdBanner) return;
+  const focusInBanner = rgpdBanner.contains(document.activeElement);
   rgpdBanner.classList.add('hidden');
+  syncRgpdLayout();
   if (rgpdOpener) { rgpdOpener.focus(); rgpdOpener = null; }
+  else if (focusInBanner) {
+    // Bandeau ouvert au chargement : sans opener, le focus tomberait sur <body>.
+    const main = document.getElementById('main');
+    if (main) { main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); }
+  }
 }
 function acceptRgpd() {
   const c = { forms: true, maps: true };
@@ -138,7 +156,9 @@ function manageCookies() {
 // Sticky CTA : se masque tant qu'un CTA en-page (ou le formulaire) est visible
 (function() {
   const stickyCta = document.querySelector('.sticky-cta');
-  if (!stickyCta || !('IntersectionObserver' in window)) return;
+  if (!stickyCta) return;
+  document.documentElement.classList.add('cta-on'); // barre visible par défaut : le bandeau se place au-dessus
+  if (!('IntersectionObserver' in window)) return;
 
   // Heros (accueil, landings), bandes et boutons en-page, sections formulaire.
   // Pas les boutons des portes de consentement : la barre (Itinéraire) reste utile près de la carte.
@@ -153,6 +173,7 @@ function manageCookies() {
       else visible.delete(entry.target);
     });
     stickyCta.classList.toggle('hidden-cta', visible.size > 0);
+    document.documentElement.classList.toggle('cta-on', visible.size === 0);
   }, { rootMargin: '0px 0px -80px 0px' });
 
   targets.forEach(function(el) { observer.observe(el); });
