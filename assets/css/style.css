@@ -31,24 +31,41 @@
   --bordeaux:     #5C1610;
 }
 html { scroll-behavior: smooth; }
-#quotidien, #retrouver, #privatisation, #contact, #faq, #devis { scroll-margin-top: 70px; }
+/* Ancres et élément focalisé jamais sous la nav fixe (54 px) ni sous la barre d'appel (80 px) */
+html { scroll-padding-top: 70px; scroll-padding-bottom: 80px; }
 body { font-family: "Source Sans 3", sans-serif; background: var(--creme); color: var(--brun); font-size: 18px; line-height: 1.65; padding-bottom: 80px; }
 
+/* Accessibilité : texte lu par les lecteurs d'écran seulement */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* Lien d'évitement : hors écran, visible au focus par-dessus la nav */
+.skip-link { position: fixed; top: 0.5rem; left: 1rem; z-index: 1001; background: var(--safran); color: var(--noir); padding: 0.6rem 1rem; border-radius: 4px; font-weight: 700; font-size: 0.9rem; text-decoration: none; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+
+/* Focus clavier : anneau net, noir sur fond clair, crème sur fond sombre */
+:focus-visible { outline: 3px solid var(--noir); outline-offset: 3px; }
+.skip-link:focus-visible,
+.site-nav :focus-visible, .nav-mobile-menu :focus-visible, .sticky-cta :focus-visible, footer :focus-visible, .rgpd-banner :focus-visible,
+.hero-daily :focus-visible, .sub-hero :focus-visible, .transition-band :focus-visible, .offres-bg :focus-visible { outline-color: var(--creme); }
+/* Dans un conteneur qui rogne (overflow) : anneau à l'intérieur */
+.faq-q:focus-visible, .nav-mobile-menu a:focus-visible, [data-consent-frame] iframe:focus-visible { outline-offset: -4px; }
+.nav-mobile-menu a.cta-drawer:focus-visible { outline-color: var(--noir); }
+
 /* NAV */
-nav {
+.site-nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 200;
   background: var(--rouge-profond); padding: 0 2rem;
   display: flex; align-items: center; gap: 1.5rem; height: 54px;
   box-shadow: 0 2px 20px rgba(0,0,0,0.4);
 }
-nav .brand { font-family: "Playfair Display", serif; font-weight: 900; font-size: 0.9rem; color: var(--creme); margin-right: auto; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
-nav a { color: rgba(249,243,232,0.65); text-decoration: none; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; white-space: nowrap; }
-nav a:hover { color: var(--creme); }
+.site-nav .brand { font-family: "Playfair Display", serif; font-weight: 900; font-size: 0.9rem; color: var(--creme); margin-right: auto; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+.site-nav a { color: rgba(249,243,232,0.65); text-decoration: none; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; white-space: nowrap; }
+.site-nav a:hover { color: var(--creme); }
 /* Burger button — visible à toutes les tailles (accès à toutes les pages) */
 .nav-burger {
   display: flex; flex-direction: column; justify-content: space-between;
-  width: 28px; height: 20px; background: none; border: none; cursor: pointer;
-  margin-left: 0.5rem; padding: 0; flex-shrink: 0;
+  /* Cible de 44 × 44 px ; icône 28 × 20 au même endroit (marge droite = padding) */
+  width: 44px; height: 44px; background: none; border: none; cursor: pointer;
+  margin-left: 0.5rem; margin-right: -8px; padding: 12px 8px; flex-shrink: 0;
 }
 .nav-burger span {
   display: block; height: 2px; background: var(--creme); border-radius: 2px;
@@ -79,8 +96,8 @@ nav a:hover { color: var(--creme); }
 .nav-mobile-menu a.cta-drawer { background: var(--safran); color: var(--noir); text-align: center; }
 
 @media(max-width:700px){
-  nav a:not(.brand) { display: none; }
-  nav .brand { font-size: 0.75rem; margin-right: auto; }
+  .site-nav a:not(.brand) { display: none; }
+  .site-nav .brand { font-size: 0.75rem; margin-right: auto; }
 }
 
 /* ═══════════════════════════════
@@ -133,7 +150,7 @@ nav a:hover { color: var(--creme); }
   font-size: 1.05rem; color: rgba(249,243,232,0.7); letter-spacing: 0.08em;
   margin-bottom: 2.5rem;
 }
-.hero-daily .geo::before { content: "📍"; font-size: 0.85rem; }
+.hero-daily .geo::before { content: "📍"; content: "📍" / ""; font-size: 0.85rem; } /* décoratif : texte alternatif vide */
 
 /* Hero CTA */
 .hero-cta {
@@ -147,7 +164,8 @@ nav a:hover { color: var(--creme); }
 .hero-cta-secondary {
   display: block; color: rgba(249,243,232,0.75); text-decoration: underline;
   text-underline-offset: 3px; font-size: 0.9rem; letter-spacing: 0.02em;
-  margin: -1.3rem 0 2rem; transition: color 0.2s;
+  /* Cible ≥ 44 px de haut : padding compensé par la marge, même position */
+  padding: 0.7rem 0; margin: -2rem 0 1.3rem; transition: color 0.2s;
 }
 .hero-cta-secondary:hover { color: var(--creme); }
 
@@ -261,7 +279,8 @@ nav a:hover { color: var(--creme); }
 .offre-body { max-height: none !important; overflow: visible; padding: 0 1.5rem 1.5rem; flex: 1; }
 .offre-body p { font-size: 0.95rem; color: var(--creme); line-height: 1.75; }
 .offre-sub { font-size: 0.72rem; margin-top: 2px; font-style: italic; color: var(--creme); }
-.offre-link { color: var(--creme); font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+/* Padding vertical sur l'élément inline : cible ≥ 44 px sans changer la hauteur des lignes */
+.offre-link { color: var(--creme); font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; padding: 0.9rem 0; }
 .offre-link:hover { text-decoration-thickness: 2px; }
 .offre-wildcard {
   border-style: dashed !important;
@@ -278,7 +297,7 @@ nav a:hover { color: var(--creme); }
 
 /* Formulaire */
 .form-section { max-width: 720px; margin: 0 auto; padding: 5rem 2rem; }
-.gform-wrapper { width: 100%; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(61,43,31,0.10); border: 1.5px solid var(--trait); margin-top: 0.5rem; scroll-margin-top: 70px; }
+.gform-wrapper { width: 100%; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(61,43,31,0.10); border: 1.5px solid var(--trait); margin-top: 0.5rem; }
 .gform-wrapper iframe { display: block; min-height: 1300px; }
 /* Mobile : iframe plus haute que le formulaire pour éviter le scroll imbriqué.
    Mesuré : ~2300 px pour une iframe de 308 px (écran 375), ~2500 px à 253 px (écran 320),
@@ -356,6 +375,8 @@ footer a:hover { color: var(--creme); }
 /* « Gérer mes cookies » : bouton présenté comme les liens du pied de page */
 footer .link-like { background: none; border: 0; padding: 0; font: inherit; color: rgba(249,243,232,0.85); cursor: pointer; }
 footer .link-like:hover { color: var(--creme); }
+/* Cibles de 44 px de haut (inline-block : la ligne grandit, pas de chevauchement) */
+footer > a, .footer-subpages a, footer .link-like { display: inline-block; padding: 0.8rem 0; }
 .footer-entity { margin-top: 1.5rem; font-size: 0.7rem; max-width: 640px; margin-left: auto; margin-right: auto; line-height: 1.6; }
 .footer-subpages { margin-top: 1rem; font-size: 0.75rem; }
 .footer-capi { margin-top: 1.5rem; }
@@ -420,7 +441,8 @@ body:has(.rgpd-banner:not(.hidden)) { padding-bottom: 230px; } /* bas de page at
 .faq-simple { margin: 1rem 0; }
 .faq-simple dt { font-weight: 600; margin-top: 1.2rem; color: var(--rouge); }
 .faq-simple dd { margin-left: 0; margin-top: 0.3rem; }
-.breadcrumb { font-size: 0.85rem; opacity: 0.8; margin-bottom: 2rem; }
+.breadcrumb { font-size: 0.85rem; opacity: 0.8; margin-bottom: 1rem; }
+.breadcrumb li { display: inline; }
 .breadcrumb a { color: inherit; }
 .page-date { margin-top: 2.5rem; font-size: 0.85rem; opacity: 0.8; }
 
@@ -454,3 +476,9 @@ body:has(.rgpd-banner:not(.hidden)) { padding-bottom: 230px; } /* bas de page at
 .infos-prix strong { color: var(--rouge); white-space: nowrap; }
 .infos-note { font-size: 0.9rem; opacity: 0.8; margin: 0; }
 .infos-note a { color: var(--rouge); font-weight: 600; }
+
+/* Mouvement réduit : pas de défilement doux, pas d'animation ni de transition */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
