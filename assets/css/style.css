@@ -438,7 +438,7 @@ main:focus { outline: none; } /* focus programmatique après le bandeau (tabinde
 .galerie-nav { display: flex; gap: 10px; }
 .galerie-btn { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--ink); background: var(--card); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
 .galerie-btn:hover { background: var(--ink); color: var(--paper); }
-.galerie-btn:disabled { opacity: 0.35; cursor: default; background: var(--card); color: var(--ink); }
+.galerie-btn:disabled { cursor: default; background: transparent; color: var(--soft); border-color: var(--soft); border-style: dashed; }
 .galerie-track { list-style: none; margin: 0; padding: 0 0 12px; display: grid; grid-auto-flow: column; grid-auto-columns: clamp(240px, 26vw, 320px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
 .galerie-track li { scroll-snap-align: start; }
 .galerie-track img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; border: 1.5px solid var(--ink); }
