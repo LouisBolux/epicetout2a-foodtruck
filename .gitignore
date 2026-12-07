@@ -7,3 +7,7 @@ epicetout_HD*.jpg
 # Notes et config locales (non publiées)
 CLAUDE.md
 .claude/
+
+# Travail BMAD local (plans, revues, scripts)
+_bmad/
+_bmad-output/
