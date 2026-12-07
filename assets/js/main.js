@@ -20,11 +20,23 @@ document.addEventListener('keydown', function(e) {
 document.querySelectorAll('a[target="_blank"]').forEach(function(a) {
   a.insertAdjacentHTML('beforeend', '<span class="visually-hidden" lang="fr"> (nouvel onglet)</span>');
 });
+// FAQ : état annoncé (aria-expanded) et réponse fermée hors du clavier et des lecteurs d'écran (inert).
+function setFaq(item, open) {
+  item.classList.toggle('open', open);
+  item.querySelector('.faq-q').setAttribute('aria-expanded', open ? 'true' : 'false');
+  item.querySelector('.faq-a').inert = !open;
+}
+document.querySelectorAll('.faq-item').forEach(function(item, n) {
+  const a = item.querySelector('.faq-a');
+  a.id = a.id || 'faq-a-' + (n + 1);
+  item.querySelector('.faq-q').setAttribute('aria-controls', a.id);
+  setFaq(item, item.classList.contains('open'));
+});
 function toggleFaq(btn) {
   const item = btn.parentElement;
   const wasOpen = item.classList.contains('open');
-  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-  if (!wasOpen) item.classList.add('open');
+  document.querySelectorAll('.faq-item').forEach(i => setFaq(i, false));
+  if (!wasOpen) setFaq(item, true);
 }
 // Consent gate : les iframes tierces (Google Forms, Google Maps) ne chargent
 // leur src qu'après acceptation du bandeau ou clic explicite sur l'embed concerné.
