@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests du consentement par service et du menu au clavier (revue vague 2, I5-I7, I11).
+"""Tests du consentement par service et du menu au clavier (revue vague 2, I5-I7, I11), et FAQ accessible (I12).
 
 Lancer : uv run --no-project --with playwright python _tools/test-consent.py
 
@@ -103,6 +103,22 @@ def main():
         state = page.evaluate("""() => { const b = document.querySelector('.nav-burger');
           return [document.getElementById('navMobile').classList.contains('open'), b.getAttribute('aria-expanded'), document.activeElement === b]; }""")
         check("I11 Échap ferme le menu, aria-expanded=false, focus sur le burger", state == [False, "false", True], state)
+        page.context.close()
+
+        # I12 : FAQ de l'accueil, état annoncé et réponses fermées hors du clavier
+        page = new_page({"consent": json.dumps({"forms": False, "maps": False, "t": now})})
+        FAQ = """() => [...document.querySelectorAll('.faq-item')].map(i => [
+          i.querySelector('.faq-q').getAttribute('aria-expanded'), i.querySelector('.faq-a').inert,
+          document.getElementById(i.querySelector('.faq-q').getAttribute('aria-controls')) === i.querySelector('.faq-a')])"""
+        state = page.evaluate(FAQ)
+        check("I12 FAQ fermée : aria-expanded=false, réponses inertes, aria-controls juste",
+              bool(state) and all(s == ["false", True, True] for s in state), state[:2])
+        page.locator(".faq-q").first.click()
+        state = page.evaluate(FAQ)
+        check("I12 FAQ : la 1re question ouverte est annoncée et lisible, les autres restent fermées",
+              state[0][:2] == ["true", False] and all(s[:2] == ["false", True] for s in state[1:]), state[:2])
+        page.locator(".faq-q").first.click()
+        check("I12 FAQ : un 2e clic referme", page.evaluate(FAQ)[0][:2] == ["false", True])
         page.context.close()
 
         browser.close()
