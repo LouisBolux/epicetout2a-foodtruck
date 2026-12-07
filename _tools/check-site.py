@@ -59,6 +59,7 @@ UMAMI = {
     "zones-intervention-corse-du-sud.html": SOCIAL + " " + DEVIS + " click_facebook",
     "confidentialite.html": SOCIAL,
     "mentions-legales.html": SOCIAL,
+    "404.html": SOCIAL,
 }
 read = lambda f: open(os.path.join(ROOT, f), encoding="utf-8").read()
 index_ids = set(re.findall(r'\bid="([^"]+)"', read("index.html")))
