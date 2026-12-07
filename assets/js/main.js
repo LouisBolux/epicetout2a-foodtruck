@@ -179,3 +179,38 @@ function manageCookies(btn) {
 
   targets.forEach(function(el) { observer.observe(el); });
 })();
+
+// ── Galerie : boutons précédent/suivant (le défilement au doigt est natif)
+(function() {
+  const track = document.getElementById('galerie-track');
+  if (!track) return;
+  const btns = document.querySelectorAll('.galerie-btn');
+  const update = function() {
+    const max = track.scrollWidth - track.clientWidth - 2;
+    btns.forEach(function(b) { b.disabled = b.dataset.dir === '-1' ? track.scrollLeft <= 2 : track.scrollLeft >= max; });
+  };
+  btns.forEach(function(b) {
+    b.addEventListener('click', function() {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollBy({ left: Number(b.dataset.dir) * track.clientWidth * 0.9, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+
+// ── Ardoise du hero : une vraie ardoise différente à chaque visite
+(function() {
+  const img = document.querySelector('.slate .slate-photo');
+  if (!img) return;
+  const ardoises = [
+    ['assets/images/ardoise-1.webp', 'Ardoise du foodtruck écrite à la craie : poulet à la crème, champignons et lardons, purée maison, burgers ou tenders panés et frites'],
+    ['assets/images/ardoise-2.webp', 'Ardoise du foodtruck écrite à la craie : curry orange au porc ou végétarien, burgers ou tenders et frites'],
+    ['assets/images/ardoise-3.webp', 'Ardoise du foodtruck écrite à la craie : croziflette au reblochon, saucisse et chanterelles, hot-dog garni, porc pané'],
+    ['assets/images/ardoise-4.webp', 'Ardoise du foodtruck écrite à la craie : petit salé aux lentilles, porc pané frites ou riz, dessert']
+  ];
+  const pick = ardoises[Math.floor(Math.random() * ardoises.length)];
+  img.src = pick[0];
+  img.alt = pick[1];
+})();
