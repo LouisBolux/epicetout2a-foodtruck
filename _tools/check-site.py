@@ -7,7 +7,7 @@
   et aucun ne doit viser la page de renvoi location-airstream-corse.html ;
 - « Airstream » ne doit apparaître dans aucune page ni dans llms.txt (consigne du propriétaire).
 - chaque ancre « #x » doit viser un id de la page, et « /#x » un id de index.html ;
-- chaque page doit garder ses événements Umami (liste UMAMI ci-dessous : à mettre à jour si on en retire un exprès) ;
+- chaque page doit charger le script Umami et garder ses événements (liste UMAMI ci-dessous : à mettre à jour si on en retire un exprès) ;
 - tout formulaire Google intégré doit utiliser FORM_ID, et chaque page à devis doit l'avoir ;
 - aucune taille de texte sous 15 px dans style.css ni dans les attributs style des pages.
 
@@ -73,6 +73,8 @@ for name, expected in UMAMI.items():
     for anchor in re.findall(r'href="/#([^"]+)"', html):
         if anchor not in index_ids:
             errors.append(f"{name} : lien /#{anchor}, id absent de index.html")
+    if 'data-website-id="0911120c-8500-4a94-bd0d-f16f8f810167"' not in html:
+        errors.append(f"{name} : script Umami absent")
     events = set(re.findall(r'data-umami-event="([^"]+)"', html))
     for ev in sorted(set(expected.split()) - events):
         errors.append(f"{name} : événement Umami {ev} disparu")
