@@ -259,9 +259,9 @@ ol.steps p { color: var(--soft); font-size: 17px; }
 .offres-head p { max-width: 34em; color: var(--soft); margin-top: 12px; }
 .stamp { width: 144px; height: 144px; flex: none; color: var(--red2); transform: rotate(-8deg); }
 .offres-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 22px; }
-.offre-item { position: relative; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; padding: 30px 22px 22px; display: flex; flex-direction: column; gap: 10px; }
-.offre-item .lbl.on { background: var(--paper2); color: var(--red2); }
+.offre-item { position: relative; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
 .offre-title { font-size: 24px; }
+.offre-icon { margin-right: 10px; }
 .offre-sub { font-size: 16px; color: var(--soft); font-style: italic; }
 .offre-item p { font-size: 17px; color: var(--soft); }
 .offre-link { margin-top: auto; align-self: flex-start; color: var(--red2); font-weight: 600; text-underline-offset: 4px; padding: 0.6rem 0 0; }
