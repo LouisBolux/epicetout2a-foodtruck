@@ -29,6 +29,7 @@ PAGES = [
     "zones-intervention-corse-du-sud.html",
     "confidentialite.html",
     "mentions-legales.html",
+    "404.html",
 ]
 
 AUDIT = r"""() => {
