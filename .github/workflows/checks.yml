@@ -1,0 +1,24 @@
+# Les 4 vérifications d'avant mise en ligne (CLAUDE.md), à chaque push et pull request.
+# Elles ne bloquent pas la publication GitHub Pages : un échec envoie un e-mail et marque le commit en rouge.
+name: Vérifications du site
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: check-site
+        run: python3 _tools/check-site.py
+      - name: Chromium pour Playwright
+        run: uv run --no-project --with playwright playwright install --with-deps chromium
+      - name: test-sticky
+        run: uv run --no-project --with playwright python _tools/test-sticky.py
+      - name: test-consent
+        run: uv run --no-project --with playwright python _tools/test-consent.py
+      - name: test-lisibilite
+        run: uv run --no-project --with playwright python _tools/test-lisibilite.py
