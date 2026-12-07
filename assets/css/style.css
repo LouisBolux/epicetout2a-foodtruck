@@ -432,3 +432,20 @@ main:focus { outline: none; } /* focus programmatique après le bandeau (tabinde
 .social-ico { display: block; width: 56px; height: 56px; border-radius: 14px; transition: transform 0.15s; }
 .social-ico svg { display: block; width: 100%; height: 100%; }
 .social-ico:hover { transform: translateY(-2px); }
+
+/* ═══ Galerie (accueil) : bande défilante au doigt, boutons au clavier/souris ═══ */
+.galerie-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.galerie-nav { display: flex; gap: 10px; }
+.galerie-btn { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--ink); background: var(--card); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+.galerie-btn:hover { background: var(--ink); color: var(--paper); }
+.galerie-btn:disabled { opacity: 0.35; cursor: default; background: var(--card); color: var(--ink); }
+.galerie-track { list-style: none; margin: 0; padding: 0 0 12px; display: grid; grid-auto-flow: column; grid-auto-columns: clamp(240px, 26vw, 320px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.galerie-track li { scroll-snap-align: start; }
+.galerie-track img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; border: 1.5px solid var(--ink); }
+.galerie-more { margin-top: 12px; font-size: 17px; }
+.galerie-more a { color: var(--red); font-weight: 600; }
+@media (max-width: 760px) {
+  .galerie-nav { display: none; }
+  .galerie-track { grid-auto-columns: 78vw; margin-right: calc(-1 * max(4vw, 16px)); padding-right: max(4vw, 16px); }
+}
+.slate .slate-photo { aspect-ratio: 4/5; }
