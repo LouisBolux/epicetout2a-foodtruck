@@ -19,6 +19,7 @@
   --terracotta: var(--red2); --safran: var(--red); --or: var(--ochre); --safran-fonce: var(--slate);
   --trait: #8F8277;
 
+  color-scheme: light only; /* pas de mode sombre « adaptatif » de Safari sur la charte */
   --titre: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
   --main: "Caveat", cursive;
 }
@@ -30,7 +31,7 @@
 html { scroll-behavior: smooth; }
 /* Ancres et élément focalisé jamais sous la nav collante (~76 px) ni sous la barre d'appel (80 px) */
 html { scroll-padding-top: 90px; scroll-padding-bottom: 80px; }
-body { font-family: "Source Sans 3", system-ui, sans-serif; background: var(--paper); color: var(--ink); font-size: 18px; line-height: 1.6; padding-bottom: 80px; overflow-x: clip; }
+body { font-family: "Source Sans 3", system-ui, sans-serif; background: var(--paper); color: var(--ink); font-size: 18px; line-height: 1.6; overflow-x: clip; }
 h1, h2, h3 { font-family: var(--titre); font-weight: 600; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; color: var(--ink); }
 h2 { font-size: clamp(30px, 3.8vw, 44px); }
 img { max-width: 100%; }
@@ -98,7 +99,7 @@ strong, b { font-weight: 600; }
   width: 44px; height: 44px; background: none; border: none; cursor: pointer;
   margin-right: -8px; padding: 12px 8px; flex-shrink: 0;
 }
-.nav-burger span { display: block; height: 2px; background: var(--ink); border-radius: 2px; transition: all 0.25s; }
+.nav-burger span { display: block; height: 2px; background: var(--ink); border-radius: 2px; transition: transform 0.25s, opacity 0.25s; }
 .nav-burger.open span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
 .nav-burger.open span:nth-child(2) { opacity: 0; }
 .nav-burger.open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
@@ -108,10 +109,12 @@ strong, b { font-weight: 600; }
   display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 301; /* au-dessus de la barre d'appel (300), sous le bandeau (1000) */
   background: var(--paper); flex-direction: column; border-bottom: 2px solid var(--ink);
   box-shadow: 0 12px 30px rgba(43,33,24,0.18);
-  max-height: calc(100vh - 76px); overflow-y: auto;
+  /* --menu-top : bas réel du header, posé par toggleNav() (barre de statut comprise) ; dvh : hors barre Safari */
+  max-height: calc(100vh - var(--menu-top, 76px)); max-height: calc(100dvh - var(--menu-top, 76px));
+  overflow-y: auto; overscroll-behavior: contain; scroll-padding-bottom: 1rem;
 }
 .nav-mobile-menu.open { display: flex; }
-html.rgpd-open .nav-mobile-menu { max-height: max(12rem, calc(100vh - 76px - var(--rgpd-space))); max-height: max(12rem, calc(100dvh - 76px - var(--rgpd-space))); } /* place réservée au bandeau */
+html.rgpd-open .nav-mobile-menu { max-height: max(12rem, calc(100vh - var(--menu-top, 76px) - var(--rgpd-space))); max-height: max(12rem, calc(100dvh - var(--menu-top, 76px) - var(--rgpd-space))); } /* place réservée au bandeau */
 .nav-mobile-menu a { color: var(--ink); text-decoration: none; font-size: 18px; font-weight: 500; padding: 0.9rem max(4vw, 16px); border-bottom: 1px solid rgba(43,33,24,0.12); }
 .nav-mobile-menu a:hover { background: var(--card); }
 .nav-mobile-menu .grp { font-family: var(--titre); color: var(--red2); font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 1rem max(4vw, 16px) 0.35rem; }
@@ -127,7 +130,6 @@ html.rgpd-open .nav-mobile-menu { max-height: max(12rem, calc(100vh - 76px - var
   .brand .n1 { font-size: 20px; }
   .brand .n2 { font-size: 21px; }
   .site-nav .nav-cta { padding: 8px 14px; font-size: 16px; }
-  .nav-mobile-menu { max-height: calc(100vh - 68px); }
 }
 @media (max-width: 360px) { .brand .bn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } } /* masqué à l’œil, garde le nom du lien */
 
@@ -309,10 +311,10 @@ ol.steps p { color: var(--soft); font-size: 17px; }
 .faq-a p { padding: 0 1.5rem 1.25rem; margin-top: 0.25rem; font-size: 17px; color: var(--soft); line-height: 1.7; }
 
 /* ═══ Pied de page ═══ */
-footer { background: var(--ink); color: var(--on-dark); text-align: center; padding: 3rem max(4vw, 16px); font-size: 16px; }
+footer { background: var(--ink); color: var(--on-dark); text-align: center; padding: 3rem max(4vw, 16px); padding-bottom: calc(3rem + 80px); font-size: 16px; } /* réserve de la barre d'appel dans le pied encre, pas en bande papier */
 footer strong { display: block; color: var(--paper); font-family: var(--titre); font-weight: 600; font-size: 22px; letter-spacing: 0.04em; margin-bottom: 0.5rem; }
-footer a, footer .link-like { color: var(--paper); text-decoration: none; }
-footer a:hover, footer .link-like:hover { text-decoration: underline; }
+footer a, footer .link-like { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; } /* soulignés : pas distingués par la couleur seule */
+footer a:hover, footer .link-like:hover { text-decoration: none; }
 /* « Gérer mes cookies » : bouton présenté comme les liens du pied de page */
 footer .link-like { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
 /* Cibles de 44 px de haut (inline-block : la ligne grandit, pas de chevauchement) */
@@ -327,7 +329,7 @@ footer > a, .footer-subpages a, footer .link-like { display: inline-block; paddi
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem;
   background: var(--red2); border-top: 2px solid var(--ochre); /* hauteur ≤ 66 px : le bandeau cookies se place juste au-dessus */
-  padding: 0.6rem 0.6rem; box-shadow: 0 -4px 20px rgba(0,0,0,0.25);
+  padding: 0.6rem 0.6rem calc(0.6rem + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -4px 20px rgba(0,0,0,0.25);
   transform: translateY(0); transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s; opacity: 1;
 }
 .sticky-cta.hidden-cta {
@@ -340,17 +342,22 @@ footer > a, .footer-subpages a, footer .link-like { display: inline-block; paddi
 .sticky-cta a.sticky-alt:hover { background: rgba(239,228,207,0.12); }
 /* Sur bureau, barre plus fine */
 @media (min-width: 701px) {
-  .sticky-cta { padding: 0.6rem 2rem; grid-template-columns: repeat(4, minmax(0, 170px)); justify-content: center; }
+  .sticky-cta { padding: 0.6rem 2rem calc(0.6rem + env(safe-area-inset-bottom, 0px)); grid-template-columns: repeat(4, minmax(0, 170px)); justify-content: center; }
   .sticky-cta a { font-size: 16px; }
 }
+/* Grand écran : la nav collante porte déjà « Devis », pas de barre d'appel */
+@media (min-width: 1025px) {
+  .sticky-cta { display: none; }
+  footer { padding-bottom: 3rem; }
+}
+/* Bandeau cookies ouvert : la barre s'efface, le bandeau reste seul en bas (petits écrans) */
+html.rgpd-open .sticky-cta { visibility: hidden; transform: translateY(110%); }
 
 /* ═══ Bandeau cookies ═══ */
-.rgpd-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; background: var(--ink); border-top: 3px solid var(--ochre); padding: 1.25rem max(4vw, 16px); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; box-shadow: 0 -4px 30px rgba(0,0,0,0.4); transform: translateY(0); transition: transform 0.4s ease, bottom 0.35s ease; }
-.rgpd-banner.hidden { transform: translateY(120%); visibility: hidden; transition: transform 0.4s ease, bottom 0.35s ease, visibility 0s 0.4s; }
-/* Au-dessus de la barre d'appel quand elle est affichée ; marge de défilement pour ne pas cacher l'élément focalisé */
-html.cta-on .rgpd-banner { bottom: 66px; }
-/* --rgpd-h : hauteur mesurée par main.js ; + 66 px pour la barre d'appel qui peut réapparaître */
-html { --rgpd-space: calc(var(--rgpd-h, 164px) + 66px); }
+.rgpd-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; background: var(--ink); border-top: 3px solid var(--ochre); padding: 1.25rem max(4vw, 16px); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; box-shadow: 0 -4px 30px rgba(0,0,0,0.4); transform: translateY(0); transition: transform 0.4s ease; }
+.rgpd-banner.hidden { transform: translateY(120%); visibility: hidden; transition: transform 0.4s ease, visibility 0s 0.4s; }
+/* --rgpd-h : hauteur mesurée par main.js ; marge de défilement pour ne pas cacher l'élément focalisé */
+html { --rgpd-space: var(--rgpd-h, 164px); }
 html.rgpd-open { scroll-padding-bottom: var(--rgpd-space); }
 html.rgpd-open body { padding-bottom: var(--rgpd-space); } /* bas de page atteignable sous le bandeau */
 main:focus { outline: none; } /* focus programmatique après le bandeau (tabindex -1) */
@@ -370,10 +377,11 @@ main:focus { outline: none; } /* focus programmatique après le bandeau (tabinde
    PAGES SECONDAIRES
 ════════════════════════════════════════ */
 .sub-hero { background: var(--paper2); border-bottom: 1.5px solid var(--ink); padding: clamp(40px, 6vw, 72px) max(4vw, 16px); color: var(--ink); }
-.sub-hero > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+/* Même colonne que .content-page (760 px padding compris) */
+.sub-hero > * { max-width: calc(760px - 2 * max(4vw, 16px)); margin-left: auto; margin-right: auto; }
 .sub-hero h1 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 1rem; }
 .sub-hero p { font-size: 19px; color: var(--soft); margin-bottom: 1.5rem; }
-.sub-hero .hero-cta { display: flex; width: fit-content; margin-left: max(0px, calc((100% - 760px) / 2)); }
+.sub-hero .hero-cta { display: flex; width: fit-content; margin-left: max(0px, calc((100% - 760px + 2 * max(4vw, 16px)) / 2)); }
 .content-page { max-width: 760px; margin: 0 auto; padding: clamp(40px, 6vw, 64px) max(4vw, 16px); }
 .content-page h2 { font-size: clamp(28px, 3.4vw, 38px); margin: 2.5rem 0 1rem; }
 .content-page h3 { font-size: 23px; margin: 1.5rem 0 0.5rem; }
@@ -437,8 +445,8 @@ main:focus { outline: none; } /* focus programmatique après le bandeau (tabinde
 .galerie-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
 .galerie-nav { display: flex; gap: 10px; }
 .galerie-btn { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--ink); background: var(--card); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
-.galerie-btn:hover { background: var(--ink); color: var(--paper); }
-.galerie-btn:disabled { cursor: default; background: transparent; color: var(--soft); border-color: var(--soft); border-style: dashed; }
+.galerie-btn:not([aria-disabled="true"]):hover { background: var(--ink); color: var(--paper); }
+.galerie-btn[aria-disabled="true"] { cursor: default; background: transparent; color: var(--soft); border-color: var(--soft); border-style: dashed; }
 .galerie-track { list-style: none; margin: 0; padding: 0 0 12px; display: grid; grid-auto-flow: column; grid-auto-columns: clamp(240px, 26vw, 320px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
 .galerie-track li { scroll-snap-align: start; }
 .galerie-track img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; border: 1.5px solid var(--ink); }

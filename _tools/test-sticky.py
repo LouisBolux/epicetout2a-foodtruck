@@ -61,23 +61,26 @@ def main():
         for name in PAGES:
             page.goto(base + name, wait_until="load")
             if name == PAGES[0]:
-                # Bandeau et barre ensemble : défiler jusqu'à ce que la barre soit visible,
-                # le bandeau doit alors être entièrement au-dessus d'elle.
+                # Bandeau ouvert : défiler jusqu'à la zone où la barre serait visible.
                 y = 0
                 while page.evaluate("document.querySelector('.sticky-cta').classList.contains('hidden-cta')") and y < 20000:
                     y += 200
                     page.evaluate(f"window.scrollTo(0, {y})")
                     page.wait_for_timeout(250)
-                page.wait_for_timeout(500)  # transition « bottom » du bandeau (0,35 s)
-                gap = page.evaluate("""() => document.querySelector('.sticky-cta').getBoundingClientRect().top
-                  - document.querySelector('.rgpd-banner').getBoundingClientRect().bottom""")
-                if gap < 0:
-                    failures.append(f"{name} : le bandeau cookies chevauche la barre de {-gap:.0f} px")
-                print(f"{name} : bandeau au-dessus de la barre (écart {gap:.0f} px)")
+                page.wait_for_timeout(500)  # transition de la barre (0,35 s)
+                # Bandeau ouvert : la barre s'efface (elle couvrirait 40 % d'un petit écran avec lui)
+                # et le bandeau reste seul, collé en bas.
+                state = page.evaluate("""() => [getComputedStyle(document.querySelector('.sticky-cta')).visibility,
+                  innerHeight - document.querySelector('.rgpd-banner').getBoundingClientRect().bottom]""")
+                if state[0] != "hidden":
+                    failures.append(f"{name} : barre d'appel visible sous le bandeau cookies ouvert")
+                if abs(state[1]) > 1:
+                    failures.append(f"{name} : bandeau cookies à {state[1]:.0f} px du bas")
+                print(f"{name} : bandeau ouvert, barre masquée ({state[0]}), bandeau à {state[1]:.0f} px du bas")
                 page.evaluate("window.scrollTo(0, 0)")
             # Le bandeau est retiré du DOM (pas refusé) : il masquerait la barre pendant les mesures.
             page.evaluate("document.querySelector('.rgpd-banner')?.remove()")
-            # Le bandeau cookies se place à 66 px du bas : la barre ne doit pas dépasser (libellés sur 2 lignes)
+            # Barre ≤ 66 px : la réserve de 80 px (pied de page, scroll-padding) la couvre (libellés sur 2 lignes)
             bar_h = page.evaluate("document.querySelector('.sticky-cta').getBoundingClientRect().height")
             if bar_h > 66:
                 failures.append(f"{name} : barre d'appel de {bar_h:.1f} px (66 px max)")
