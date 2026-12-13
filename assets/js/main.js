@@ -1,4 +1,7 @@
 function toggleNav(btn) {
+  // Hauteur du menu calculée depuis le bas réel du header (barre de statut au-dessus en haut de page)
+  const header = btn.closest('.site-header');
+  if (header) document.documentElement.style.setProperty('--menu-top', header.getBoundingClientRect().bottom + 'px');
   btn.classList.toggle('open');
   btn.setAttribute('aria-expanded', btn.classList.contains('open'));
   document.getElementById('navMobile')?.classList.toggle('open');
@@ -170,7 +173,6 @@ function manageCookies(btn) {
 (function() {
   const stickyCta = document.querySelector('.sticky-cta');
   if (!stickyCta) return;
-  document.documentElement.classList.add('cta-on'); // barre visible par défaut : le bandeau se place au-dessus
   if (!('IntersectionObserver' in window)) return;
 
   // Heros (accueil, landings), bandes et boutons en-page, sections formulaire.
@@ -186,7 +188,6 @@ function manageCookies(btn) {
       else visible.delete(entry.target);
     });
     stickyCta.classList.toggle('hidden-cta', visible.size > 0);
-    document.documentElement.classList.toggle('cta-on', visible.size === 0);
   }, { rootMargin: '0px 0px -80px 0px' });
 
   targets.forEach(function(el) { observer.observe(el); });
@@ -199,10 +200,12 @@ function manageCookies(btn) {
   const btns = document.querySelectorAll('.galerie-btn');
   const update = function() {
     const max = track.scrollWidth - track.clientWidth - 2;
-    btns.forEach(function(b) { b.disabled = b.dataset.dir === '-1' ? track.scrollLeft <= 2 : track.scrollLeft >= max; });
+    // aria-disabled, pas disabled : un bouton désactivé sous le focus le renverrait sur <body>
+    btns.forEach(function(b) { b.setAttribute('aria-disabled', b.dataset.dir === '-1' ? track.scrollLeft <= 2 : track.scrollLeft >= max); });
   };
   btns.forEach(function(b) {
     b.addEventListener('click', function() {
+      if (b.getAttribute('aria-disabled') === 'true') return;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       track.scrollBy({ left: Number(b.dataset.dir) * track.clientWidth * 0.9, behavior: reduce ? 'auto' : 'smooth' });
     });
@@ -213,6 +216,7 @@ function manageCookies(btn) {
 })();
 
 // ── Ardoise du hero : une vraie ardoise différente à chaque visite
+// (pas de src dans le HTML : une seule image téléchargée ; repli <noscript>)
 (function() {
   const img = document.querySelector('.slate .slate-photo');
   if (!img) return;
