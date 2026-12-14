@@ -137,7 +137,17 @@ function acceptRgpd() {
   const c = { forms: true, maps: true };
   saveConsent(c);
   hideRgpdBanner();
+  // Safari ne compense pas la hauteur ajoutée au-dessus du point de lecture (iframe du
+  // formulaire : ~260 px → 2450 px) : on garde à sa place l'élément au milieu de l'écran.
+  // Chromium le fait déjà (scroll anchoring) : l'écart mesuré y est nul.
+  const anchor = document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2);
+  const keep = anchor && !anchor.closest('[data-consent-frame], .rgpd-banner, .sticky-cta, .site-header') ? anchor : null;
+  const before = keep ? keep.getBoundingClientRect().top : 0;
   loadConsentedFrames(c);
+  if (keep) {
+    const shift = keep.getBoundingClientRect().top - before;
+    if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: 'instant' }); // pas le défilement doux du site
+  }
 }
 function refuseRgpd() {
   saveConsent({ forms: false, maps: false });
