@@ -98,8 +98,8 @@ function showRgpdBanner(opener) {
     rgpdBanner.setAttribute('role', 'region');
     rgpdBanner.setAttribute('aria-label', 'Cookies');
     rgpdBanner.innerHTML =
-      '<p class="rgpd-text"><strong>Cookies Google</strong>&nbsp;: le formulaire de devis et la carte en déposent quand ils s\'affichent. Tout accepter, ou refuser et afficher chacun plus tard. <a href="/confidentialite.html">En savoir plus</a></p>' +
-      '<div class="rgpd-actions"><button type="button" class="rgpd-refuse">Refuser</button><button type="button" class="rgpd-accept">Accepter</button></div>';
+      '<p class="rgpd-text"><strong>Cookies Google</strong>&nbsp;: le formulaire de devis et la carte en déposent quand ils s\'affichent. Si vous refusez, un bouton vous permettra d\'afficher l\'un ou l\'autre plus tard. <a href="/confidentialite.html">En savoir plus</a></p>' +
+      '<div class="rgpd-actions"><button type="button" class="rgpd-refuse">Refuser</button><button type="button" class="rgpd-accept">Tout accepter</button></div>';
     rgpdBanner.querySelector('.rgpd-refuse').addEventListener('click', refuseRgpd);
     rgpdBanner.querySelector('.rgpd-accept').addEventListener('click', acceptRgpd);
     const skip = document.querySelector('.skip-link');
