@@ -292,6 +292,8 @@ ol.steps p { color: var(--soft); font-size: 17px; }
 @media (max-width: 360px) { .gform-wrapper iframe { height: 2700px; } }
 /* Après envoi : la page de confirmation Google est courte. */
 .gform-wrapper.gform-sent iframe { min-height: 0; height: 600px; }
+/* Lien plein écran au-dessus de l'iframe : sur iPhone, Google Forms zoome au toucher d'un champ et le zoom reste */
+.gform-full { text-align: center; font-size: 16px; margin: 0 0 1rem; }
 .form-note { font-size: 16px; color: var(--soft); text-align: center; line-height: 1.5; }
 .form-rgpd { font-size: 15px; color: var(--soft); line-height: 1.55; margin-top: 0.5rem; }
 
@@ -352,6 +354,12 @@ footer > a, .footer-subpages a, footer .link-like { display: inline-block; paddi
 }
 /* Bandeau cookies ouvert : la barre s'efface, le bandeau reste seul en bas (petits écrans) */
 html.rgpd-open .sticky-cta { visibility: hidden; transform: translateY(110%); }
+/* Écran bas (zoom 400 %, téléphone en paysage) : nav et barre d'appel suivent la page, pour laisser de quoi lire */
+@media (max-height: 500px) {
+  .site-header { position: static; }
+  .sticky-cta, .sticky-cta.hidden-cta, html.rgpd-open .sticky-cta { position: static; transform: none; opacity: 1; visibility: visible; pointer-events: auto; padding-bottom: 0.6rem; }
+  footer { padding-bottom: 3rem; }
+}
 
 /* ═══ Bandeau cookies ═══ */
 .rgpd-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; background: var(--ink); border-top: 3px solid var(--ochre); padding: 1.25rem max(4vw, 16px); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; box-shadow: 0 -4px 30px rgba(0,0,0,0.4); transform: translateY(0); transition: transform 0.4s ease; }
@@ -433,6 +441,11 @@ main:focus { outline: none; } /* focus programmatique après le bandeau (tabinde
   .hero-daily .tag { position: relative; left: auto; bottom: auto; width: auto; margin: -28px 16px 0; padding: 26px 20px 22px; }
   .tag .name img { width: 72px; }
   .slate { position: relative; right: auto; bottom: auto; width: auto; margin: 18px 16px 0; }
+}
+/* Mobile bas (iPhone SE) : photo plus basse et logo réduit, pour que le titre apparaisse au premier écran */
+@media (max-width: 760px) and (max-height: 700px) {
+  .hero-daily .photo { aspect-ratio: 16 / 9; }
+  .tag .name img { width: 56px; }
 }
 
 /* Logos Instagram / Facebook cliquables (carte « Manger aujourd'hui ») */
