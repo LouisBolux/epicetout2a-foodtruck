@@ -10,7 +10,7 @@
   --red2:   #7B241C; /* rouge du logo : survol, bloc « privatiser », 7,9:1 sur papier */
   --slate:  #4F6B73; /* étiquettes, focus, 4,53:1 sur papier */
   --ochre:  #C99A3E; /* décor seulement, jamais de texte */
-  --maquis: #2E4A2E;
+  --maquis: #2E4A2E; /* petits titres de section, 7,81:1 sur papier, 6,87:1 sur papier2 */
   --on-dark: #D9C9A8; /* texte secondaire sur encre, 9,6:1 */
 
   /* Anciens noms, encore utilisés dans des styles en ligne */
@@ -52,7 +52,7 @@ strong, b { font-weight: 600; }
 
 /* Étiquette : capitales courtes, Barlow */
 .lbl, .sec-label { font-family: var(--titre); font-weight: 500; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate); }
-.sec-label { margin-bottom: 0.5rem; }
+.sec-label { margin-bottom: 0.5rem; color: var(--maquis); } /* touche corse : 7,8:1 sur papier, 6,9:1 sur papier2 */
 /* Libellé posé sur le trait d'un cadre */
 .lbl.on { position: absolute; top: -12px; left: 18px; background: var(--paper); padding: 0 8px; line-height: 24px; }
 .rule { display: none; }
@@ -83,8 +83,8 @@ strong, b { font-weight: 600; }
   display: flex; align-items: center; gap: 22px;
 }
 .site-nav .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: var(--ink); text-decoration: none; }
-.brand picture, .tag .name picture { display: contents; }
-.brand img, .tag .name img { flex: none; height: auto; aspect-ratio: 1; object-fit: contain; background: #fff; padding: 1px; border: 1.5px solid var(--ink); border-radius: 50%; box-shadow: 0 2px 8px rgba(43,33,24,0.15); }
+.brand picture { display: contents; }
+.brand img { flex: none; height: auto; aspect-ratio: 1; object-fit: contain; background: #fff; padding: 1px; border: 1.5px solid var(--ink); border-radius: 50%; box-shadow: 0 2px 8px rgba(43,33,24,0.15); }
 .brand img { width: 56px; }
 .brand .bn { display: flex; flex-direction: column; line-height: 1; }
 .brand .n1 { font-family: var(--titre); font-weight: 600; font-size: 25px; letter-spacing: 0.03em; text-transform: uppercase; }
@@ -141,10 +141,6 @@ html.rgpd-open .nav-mobile-menu { max-height: max(12rem, calc(100vh - var(--menu
   background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 28px 28px 24px;
 }
 .tag .lbl.on { color: var(--slate); }
-.tag .name { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1.5px solid var(--ink); }
-.tag .name img { width: 96px; }
-.tag .name b { display: block; font-family: var(--titre); font-weight: 600; font-size: clamp(30px, 3vw, 38px); letter-spacing: 0.03em; line-height: 1; text-transform: uppercase; }
-.tag .name .hand { font-size: 32px; margin-top: 4px; }
 .tag h1 { font-size: clamp(34px, 4.4vw, 52px); }
 .tag h1 em { font-style: normal; color: var(--red); }
 .tag .sub { font-size: 19px; color: var(--soft); margin: 10px 0 18px; }
@@ -220,6 +216,11 @@ html.rgpd-open .nav-mobile-menu { max-height: max(12rem, calc(100vh - var(--menu
 .dishes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, calc(50% - 0.375rem)), 1fr)); gap: 0.9rem; margin: 0 0 1rem; }
 .dishes img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; border: 1.5px solid var(--ink); }
 .dishes figcaption { margin-top: 0.4rem; font-size: 16px; font-weight: 600; line-height: 1.3; }
+/* Accueil, mobile : plats en bande défilante plutôt que 4 rangées */
+@media (max-width: 760px) {
+  .dishes.scroller { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42vw; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 10px; margin-right: calc(-1 * max(4vw, 16px)); padding-right: max(4vw, 16px); }
+  .dishes.scroller figure { scroll-snap-align: start; }
+}
 
 /* ═══ Nous trouver ═══ */
 .retrouver-section { background: var(--paper2); border-block: 1.5px solid var(--ink); }
@@ -263,7 +264,6 @@ ol.steps p { color: var(--soft); font-size: 17px; }
 .offres-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 22px; }
 .offre-item { position: relative; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
 .offre-title { font-size: 24px; }
-.offre-icon { margin-right: 10px; }
 .offre-sub { font-size: 16px; color: var(--soft); font-style: italic; }
 .offre-item p { font-size: 17px; color: var(--soft); }
 .offre-link { margin-top: auto; align-self: flex-start; color: var(--red2); font-weight: 600; text-underline-offset: 4px; padding: 0.6rem 0 0; }
@@ -313,7 +313,7 @@ ol.steps p { color: var(--soft); font-size: 17px; }
 .faq-a p { padding: 0 1.5rem 1.25rem; margin-top: 0.25rem; font-size: 17px; color: var(--soft); line-height: 1.7; }
 
 /* ═══ Pied de page ═══ */
-footer { background: var(--ink); color: var(--on-dark); text-align: center; padding: 3rem max(4vw, 16px); padding-bottom: calc(3rem + 80px); font-size: 16px; } /* réserve de la barre d'appel dans le pied encre, pas en bande papier */
+footer { background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 172'%3E%3Cpath fill='%23EFE4CF' fill-opacity='.07' d='M67 4 L63 9 L61 25 L59 37 L44 39 L33 41 L19 48 L12 55 L11 64 L5 70 L15 78 L7 85 L7 92 L15 94 L9 100 L7 114 L18 113 L21 120 L12 131 L22 135 L30 138 L23 142 L28 149 L32 156 L41 158 L49 166 L53 168 L56 163 L53 155 L58 146 L63 143 L67 119 L72 107 L78 95 L76 65 L70 35 L72 28 L73 15 L70 9Z'/%3E%3C/svg%3E") no-repeat right max(4vw, 16px) center / auto 85%; color: var(--on-dark); text-align: center; padding: 3rem max(4vw, 16px); padding-bottom: calc(3rem + 80px); font-size: 16px; } /* réserve de la barre d'appel dans le pied encre, pas en bande papier */
 footer strong { display: block; color: var(--paper); font-family: var(--titre); font-weight: 600; font-size: 22px; letter-spacing: 0.04em; margin-bottom: 0.5rem; }
 footer a, footer .link-like { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; } /* soulignés : pas distingués par la couleur seule */
 footer a:hover, footer .link-like:hover { text-decoration: none; }
@@ -390,6 +390,16 @@ main:focus { outline: none; } /* focus programmatique après le bandeau (tabinde
 .sub-hero h1 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 1rem; }
 .sub-hero p { font-size: 19px; color: var(--soft); margin-bottom: 1.5rem; }
 .sub-hero .hero-cta { display: flex; width: fit-content; margin-left: max(0px, calc((100% - 760px + 2 * max(4vw, 16px)) / 2)); }
+/* Sous-héros avec photo (landings) : texte à gauche, photo à droite ; photo au-dessus sur mobile */
+.sub-hero.with-pic { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 460px); justify-content: center; align-items: center; gap: clamp(28px, 4vw, 56px); }
+.sub-hero.with-pic > * { max-width: none; margin-left: 0; margin-right: 0; }
+.sub-hero.with-pic .hero-cta { margin-left: 0; }
+.sub-hero-pic { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 2px solid var(--ink); }
+@media (max-width: 760px) {
+  .sub-hero.with-pic { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 24px; }
+  .sub-hero.with-pic picture, .sub-hero.with-pic .sub-hero-pic { order: -1; }
+  .sub-hero-pic { aspect-ratio: 16 / 9; }
+}
 .content-page { max-width: 760px; margin: 0 auto; padding: clamp(40px, 6vw, 64px) max(4vw, 16px); }
 .content-page h2 { font-size: clamp(28px, 3.4vw, 38px); margin: 2.5rem 0 1rem; }
 .content-page h3 { font-size: 23px; margin: 1.5rem 0 0.5rem; }
@@ -400,9 +410,10 @@ main:focus { outline: none; } /* focus programmatique après le bandeau (tabinde
 .cta-box { position: relative; background: var(--card); border: 2px dashed var(--red); border-radius: 10px; padding: 1.75rem 2rem; margin: 3rem 0; }
 .cta-box h3 { margin: 0 0 0.5rem; }
 .cta-box a { margin-top: 1rem; color: var(--paper) !important; }
-.faq-simple { margin: 1rem 0; }
-.faq-simple dt { font-weight: 600; margin-top: 1.2rem; color: var(--ink); }
-.faq-simple dd { margin-left: 0; margin-top: 0.3rem; color: var(--soft); }
+.faq-simple { margin: 1rem 0; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: #fff; }
+.faq-simple dt { font-weight: 600; color: var(--ink); background: var(--card); padding: 1rem 1.5rem 0.5rem; }
+.faq-simple dt:not(:first-child) { border-top: 1.5px solid rgba(43,33,24,0.25); }
+.faq-simple dd { margin: 0; padding: 0.6rem 1.5rem 1.1rem; font-size: 17px; color: var(--soft); line-height: 1.7; }
 .breadcrumb { font-size: 15px; color: var(--soft); margin-bottom: 1rem; }
 .breadcrumb li { display: inline; }
 .breadcrumb a { color: inherit; }
@@ -413,6 +424,9 @@ main:focus { outline: none; } /* focus programmatique après le bandeau (tabinde
 .format-card, .usecase { background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 10px; padding: 1.25rem 1.5rem; }
 .format-card strong, .usecase strong { display: block; font-family: var(--titre); font-weight: 600; font-size: 22px; margin-bottom: 0.4rem; }
 
+/* Prix du quotidien (page tarifs) : même carte que l'accueil */
+.content-page .infos-pratiques { margin: 1.5rem 0; }
+.content-page .infos-prix { margin-bottom: 0; }
 /* Tableau de facteurs de prix / infos (page tarifs) */
 .info-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 16px; }
 .info-table th, .info-table td { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid rgba(43,33,24,0.2); vertical-align: top; }
@@ -423,11 +437,8 @@ main:focus { outline: none; } /* focus programmatique après le bandeau (tabinde
 .page-links { background: var(--paper2); border-block: 1.5px solid var(--ink); padding: 2.5rem max(4vw, 16px); text-align: center; }
 .page-links p { font-family: var(--titre); font-weight: 600; font-size: 24px; margin-bottom: 1.25rem; }
 .page-links div { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
-.page-links a { display: inline-flex; align-items: center; min-height: 48px; color: var(--paper); padding: 0.6rem 1.3rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 17px; background: var(--ink); }
-.page-links a.l-rouge { background: var(--red2); }
-.page-links a.l-maquis { background: var(--maquis); }
-.page-links a.l-terracotta { background: var(--slate); }
-.page-links a:hover { filter: brightness(1.15); }
+.page-links a { display: inline-flex; align-items: center; min-height: 48px; color: var(--ink); padding: 0.6rem 1.3rem; border-radius: 8px; border: 2px solid var(--ink); text-decoration: none; font-weight: 600; font-size: 17px; background: transparent; transition: background 0.2s, color 0.2s; } /* secondaires : le rouge plein reste à « Devis » */
+.page-links a:hover { background: var(--ink); color: var(--paper); }
 
 /* Mouvement réduit : pas de défilement doux, pas d'animation ni de transition */
 @media (prefers-reduced-motion: reduce) {
@@ -439,13 +450,11 @@ main:focus { outline: none; } /* focus programmatique après le bandeau (tabinde
 @media (max-width: 760px) {
   .hero-daily .photo { height: auto; min-height: 0; aspect-ratio: 4 / 3.3; }
   .hero-daily .tag { position: relative; left: auto; bottom: auto; width: auto; margin: -28px 16px 0; padding: 26px 20px 22px; }
-  .tag .name img { width: 72px; }
-  .slate { position: relative; right: auto; bottom: auto; width: auto; margin: 18px 16px 0; }
+  .slate { position: relative; right: auto; bottom: auto; width: auto; max-width: 300px; margin: 18px auto 0; } /* étroite plutôt que recadrée : le menu à la craie reste entier */
 }
-/* Mobile bas (iPhone SE) : photo plus basse et logo réduit, pour que le titre apparaisse au premier écran */
+/* Mobile bas (iPhone SE) : photo plus basse, pour que le titre apparaisse au premier écran */
 @media (max-width: 760px) and (max-height: 700px) {
   .hero-daily .photo { aspect-ratio: 16 / 9; }
-  .tag .name img { width: 56px; }
 }
 
 /* Logos Instagram / Facebook cliquables (carte « Manger aujourd'hui ») */
